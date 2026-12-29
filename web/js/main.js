@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const state = {
   view: "texas",        // texas | nation
-  split: "region",      // region | state   (Settings)
+  split: "region",      // region | county | state   (Settings)
   map: "share",         // share | change | total | leader   (Settings)
   kind: "country",      // country | ancestry   (Settings: what the search bar finds)
   scale: "share",       // share | count   (only when a group is searched)
@@ -11,58 +11,81 @@ const state = {
   groups: [],           // up to four searched groups, each with its own color
   selected: [],         // ids of the chosen areas, always all from one level
 };
-let panes = [], zoomNow = d3.zoomIdentity;
+let map, zoomNow = d3.zoomIdentity;
 
 const currentLevel = () => state.view === "nation" || state.split === "state" ? "state"
-  : zoomNow.k < (FADE[0] + FADE[1]) / 2 ? "region" : "county";
+  : state.split === "county" || zoomNow.k >= SWITCH ? "county" : "region";
 
 /* Every area a person can pick right now. */
 const shapesInView = () => (currentLevel() === "state" && state.view === "texas" ? DRAWN.state.filter(s => s.id === TEXAS) : DRAWN[currentLevel()]);
 
-/* What kind of picture the settings add up to. */
+/* What kind of picture the settings add up to. Change over time exists for countries, not ancestries. */
 function currentView() {
   if (state.map === "change" && (!state.groups.length || state.kind === "country"))
     return { kind: "change", limit: state.groups.length ? 1 : 0.5 };
-  if (state.groups.length) return state.scale === "count" ? circles() : { kind: "group" };
-  return state.map === "total" ? circles() : { kind: state.map };
+  if (state.groups.length ? state.scale === "count" : state.map === "total") return { kind: "circles", biggest: biggestCircle(currentLevel()) };
+  return { kind: state.groups.length ? "group" : state.map };
 }
-const circles = () => ({ kind: "circles", biggest: biggestCircle(currentLevel()) });
 
-/* THE rule book: how one area looks, and what its tooltip says. */
-function look(id, group) {
-  const area = AREAS[id], view = currentView();
-  const v = group ? groupCount(area, group) : area.fb, whole = group ? wholeFor(area, group) : area.pop;
-  const words = v === undefined ? "Nobody counted in the survey" : v === HIDDEN ? `Counted, but ${hiddenText}` : null;
-
-  if (view.kind === "change") {
-    const before = group ? (area.country_before || {})[group.i] : area.fb_before;
-    if (!before) return { fill: NOT_ENOUGH, value: null, text: id !== TEXAS && area.level === "state" ? "No comparison yet for this state" : "Not enough data to compare" };
-    const c = Array.isArray(v) && Array.isArray(before) ? change(v, before) : null;
-    if (!c) return { fill: NOT_ENOUGH, value: null, text: "Not enough data to compare" };
-    const text = c.clear ? `${c.diff > 0 ? "Up" : "Down"} ${pct(c.percent)} ± ${pct(c.percentMoe)}` : `No clear change (${num(c.diff)} ± ${num(c.moe)} people)`;
-    return { fill: changeColor(c.clear ? c.percent : 0, view.limit), mark: c.clear ? (c.diff > 0 ? "▲" : "▼") : "", value: c.clear ? c.percent : 0, text };
-  }
+/* THE rule book: how one area looks, and what its tooltip and table row say.
+   `fill` is a color, `stripes` a list of colors, `circles` a list of circles, `word` a label. */
+function look(id) {
+  const area = AREAS[id], view = currentView(), groups = state.groups;
+  if (view.kind === "change") return lookChange(area, view, groups);
   if (view.kind === "leader") {
     const best = leader(area);
     if (!best) return { fill: NOT_ENOUGH, value: null, text: "Not enough data to name one" };
-    return { fill: leaderColor(best.name), mark: best.name.replace(" (mainland)", ""), value: best.v[0],
+    return { fill: leaderColor(best.name), word: best.name.replace(" (mainland)", ""), value: best.v[0],
              text: `${best.name}: ${withMoe(best.v)}${best.tied ? `. Too close to call against ${best.tied}` : ""}` };
   }
   if (view.kind === "circles") {
-    const size = Array.isArray(v) ? Math.sqrt(v[0] / biggestCircle(area.level)) * 46 : 0;
-    return { fill: noneColor(), size, unsure: !reliable(v), value: Array.isArray(v) ? v[0] : null, text: words || `${withMoe(v)} people${reliable(v) ? "" : " (uncertain)"}` };
+    const list = groups.length ? groups.map(g => [groupCount(area, g), solid(g.ramp)]) : [[area.fb, solid("blue")]];
+    const circles = list.filter(([v]) => Array.isArray(v) && v[0]).map(([v, color]) => ({ color, unsure: !reliable(v), size: Math.sqrt(v[0] / view.biggest) * (list.length > 1 ? 30 : 46) }));
+    let x = -d3.sum(circles, c => c.size);                   // several groups: circles stand side by side
+    for (const c of circles) { c.shift = x + c.size; x += 2 * c.size; }
+    return { fill: noneColor(), circles, value: d3.sum(list, ([v]) => (Array.isArray(v) ? v[0] : 0)),
+             text: groups.length ? groupLines(area, groups) : `${withMoe(area.fb)} immigrants${reliable(area.fb) ? "" : " (uncertain)"}` };
   }
-  if (v === undefined || v[0] === 0) return { fill: noneColor(), value: 0, text: "Nobody counted in the survey" };
-  if (v === HIDDEN) return { fill: NOT_ENOUGH, value: null, text: words };
-  const s = share(v, whole), text = `${shareWithMoe(s)}${group ? "" : " foreign-born"} (${withMoe(v)} people)`;
-  if (!reliable(v)) return { fill: NOT_ENOUGH, value: null, text: text + ", not enough data" };
-  return { fill: group ? groupColor(s[0], group.ramp) : shareColor(s[0]), value: s[0], text };
+  if (view.kind === "group") {
+    const counts = groups.map(g => ({ g, v: groupCount(area, g) })), sure = counts.filter(({ v }) => reliable(v));
+    const colors = sure.map(({ g, v }) => groupColor(share(v, wholeFor(area, g))[0], g.ramp, groups.length > 1));
+    const text = groupLines(area, groups), value = d3.sum(sure, ({ g, v }) => share(v, wholeFor(area, g))[0]);
+    if (colors.length > 1) return { stripes: colors, value, text };
+    if (colors.length) return { fill: colors[0], value, text };
+    return counts.every(({ v }) => v === undefined) ? { fill: noneColor(), value: 0, text } : { fill: NOT_ENOUGH, value: null, text };
+  }
+  const s = share(area.fb, area.pop), text = `${shareWithMoe(s)} foreign-born (${withMoe(area.fb)} people)`;
+  if (!reliable(area.fb)) return { fill: area.fb[0] ? NOT_ENOUGH : noneColor(), value: null, text: text + ", not enough data" };
+  return { fill: shareColor(s[0]), value: s[0], text };
 }
-/* Side-by-side maps share one circle scale, set by the biggest count on any of them. */
+
+function lookChange(area, view, groups) {
+  const nothing = { fill: NOT_ENOUGH, value: null, text: "Not enough data to compare" };
+  /* Nobody is born in two countries, so several searched countries can be added together. */
+  const total = key => {
+    if (!groups.length) return area[key === "country" ? "fb" : "fb_before"];
+    const counts = groups.map(g => (area[key] || {})[g.i]);
+    return counts.includes(HIDDEN) || !counts.some(Array.isArray) ? null : sumPairs(counts.filter(Array.isArray));
+  };
+  if (groups.some(g => STATS.newCountries.includes(g.i))) return { ...nothing, text: `Not listed separately in ${STATS.before}` };
+  const now = total("country"), before = total("country_before"), c = now && before && change(now, before);
+  if (!c) return nothing;
+  return { fill: changeColor(c.clear ? c.percent : 0, view.limit), value: c.clear ? c.percent : 0,
+           text: c.clear ? `${c.diff > 0 ? "Up" : "Down"} ${pct(c.percent)} ± ${pct(c.percentMoe)}` : `No clear change (${num(c.diff)} ± ${num(c.moe)} people)` };
+}
+
+/* One line per searched group, for the tooltip and the table. */
+const groupLines = (area, groups) => groups.map(g => {
+  const v = groupCount(area, g), name = groups.length > 1 ? `<i style="background:${solid(g.ramp)}"></i>${g.name}: ` : "";
+  return name + (v === undefined ? "nobody counted" : v === HIDDEN ? hiddenText
+    : `${shareWithMoe(share(v, wholeFor(area, g)))} (${withMoe(v)} people)${reliable(v) ? "" : ", not enough data"}`);
+}).join("<br>");
+
+/* All circles share one scale, set by the biggest count of any searched group. */
 const biggestCircle = level => {
-  const level2 = level === "county" ? "region" : level, onlyTexas = level === "state" && state.view === "texas";
-  const key = level2 + onlyTexas + state.groups.map(g => g.kind + g.i);
-  if (circleCache.key !== key) Object.assign(circleCache, { key, value: d3.max((onlyTexas ? [AREAS[TEXAS]] : Object.values(AREAS).filter(a => a.level === level2)),
+  const from = level === "county" ? "region" : level, onlyTexas = level === "state" && state.view === "texas";
+  const key = from + onlyTexas + state.groups.map(g => g.kind + g.i);
+  if (circleCache.key !== key) Object.assign(circleCache, { key, value: d3.max(onlyTexas ? [AREAS[TEXAS]] : Object.values(AREAS).filter(a => a.level === from),
     a => d3.max(state.groups.length ? state.groups : [null], g => sizeOf(a, g))) || 1 });
   return circleCache.value;
 };
@@ -75,34 +98,30 @@ const zoom = d3.zoom().scaleExtent([NATION.k, 24])
   .on("zoom", e => {
     const before = currentLevel();
     zoomNow = e.transform;
-    for (const p of panes) {
-      if (p.svg.node() !== e.sourceEvent?.currentTarget) p.svg.property("__zoom", zoomNow);   // keep side-by-side maps in step
-      p.place(zoomNow, state);
-    }
+    map.place(zoomNow, state);
     if (currentLevel() !== before) $("tip").hidden = true;
     drawButtons();
   });
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fly(t) {
-  const first = panes[0].svg;
-  if (calm) first.call(zoom.transform, t); else first.transition().duration(700).call(zoom.transform, t);
+  if (calm) map.svg.call(zoom.transform, t); else map.svg.transition().duration(700).call(zoom.transform, t);
 }
-const flyBy = k => panes[0].svg.transition().duration(calm ? 0 : 250).call(zoom.scaleBy, k);
+const flyBy = k => map.svg.transition().duration(calm ? 0 : 450).call(zoom.scaleBy, k);
 
 /* ---------- drawing ---------- */
 let boxing = false;            // true while a selection box is being dragged
 const events = {
-  hover(e, id, group) {
+  hover(e, id) {
     if (boxing) return;
     const tip = $("tip"), area = AREAS[id], box = $("stage").getBoundingClientRect();
-    tip.innerHTML = `<b>${area.name}</b>${area.metro ? `<span>${area.metro}</span>` : ""}${group ? `<span>${groupPhrase(group)}</span>` : ""}<p>${look(id, group).text}</p>`;
+    tip.innerHTML = `<b>${area.name}</b>${area.metro ? `<span>${area.metro}</span>` : ""}${state.groups.length ? `<span>${state.groups.length > 1 ? "Searched groups" : groupPhrase(state.groups[0])}</span>` : ""}<p>${look(id).text}</p>`;
     tip.hidden = false;
     const x = e.clientX - box.left, y = e.clientY - box.top;
     tip.style.left = Math.max(4, x + 16 + tip.offsetWidth > box.width ? x - tip.offsetWidth - 12 : x + 16) + "px";
     tip.style.top = Math.max(4, Math.min(y + 16, box.height - tip.offsetHeight - 6)) + "px";
-    for (const p of panes) p.lit.attr("d", OUTLINE[id].d);
+    map.lit.attr("d", OUTLINE[id].d);
   },
-  leave() { $("tip").hidden = true; for (const p of panes) p.lit.attr("d", null); },
+  leave() { $("tip").hidden = true; map.lit.attr("d", null); },
   click(e, id) { if (e.shiftKey || state.lasso) toggle([id]); else choose(state.selected.length === 1 && state.selected[0] === id ? [] : [id]); },
 };
 
@@ -115,38 +134,32 @@ function toggle(ids) {
   choose([...next]);
 }
 
-function buildPanes() {
-  $("panes").innerHTML = "";
-  $("panes").dataset.count = Math.max(1, state.groups.length);
-  panes = (state.groups.length ? state.groups : [null]).map(g => new Pane($("panes"), g, events));
-  for (const p of panes) { p.svg.call(zoom).on("dblclick.zoom", null).property("__zoom", zoomNow); addLasso(p); }
-}
-
 /* Shift + drag (or the Select area button): pick every area whose middle is inside the box. */
-function addLasso(p) {
+function addLasso({ svg, box }) {
   let start = null;
-  const at = e => d3.pointer(e, p.svg.node());
-  p.svg.on("pointerdown.lasso", e => {
+  const at = e => d3.pointer(e, svg.node());
+  svg.on("pointerdown.lasso", e => {
     if (!(e.shiftKey || state.lasso) || e.button) return;
     start = at(e); boxing = true; events.leave(); e.preventDefault();
   });
-  p.svg.on("pointermove.lasso", e => {
+  svg.on("pointermove.lasso", e => {
     if (!start) return;
     const [x, y] = at(e);
-    p.lassoBox.style("display", null).attr("x", Math.min(x, start[0])).attr("y", Math.min(y, start[1]))
+    box.style("display", null).attr("x", Math.min(x, start[0])).attr("y", Math.min(y, start[1]))
       .attr("width", Math.abs(x - start[0])).attr("height", Math.abs(y - start[1]));
   });
   const end = e => {
     if (!start) return;
     const a = zoomNow.invert(start), b = zoomNow.invert(at(e)), moved = Math.hypot(a[0] - b[0], a[1] - b[1]) * zoomNow.k > 6;
-    start = null; boxing = false; p.lassoBox.style("display", "none");
+    start = null; boxing = false; box.style("display", "none");
     if (!moved || e.type === "pointercancel") return;
-    const inside = shapesInView().filter(({ c }) => c[0] >= Math.min(a[0], b[0]) && c[0] <= Math.max(a[0], b[0]) && c[1] >= Math.min(a[1], b[1]) && c[1] <= Math.max(a[1], b[1]));
+    const between = (v, p, q) => v >= Math.min(p, q) && v <= Math.max(p, q);
+    const inside = shapesInView().filter(({ c }) => between(c[0], a[0], b[0]) && between(c[1], a[1], b[1]));
     if (inside.length) toggle(inside.map(s => s.id));
     addEventListener("click", stopClick, { capture: true, once: true });     // the drag must not also count as a click
     setTimeout(() => removeEventListener("click", stopClick, { capture: true }), 50);
   };
-  p.svg.on("pointerup.lasso", end).on("pointercancel.lasso", end);
+  svg.on("pointerup.lasso", end).on("pointercancel.lasso", end);
 }
 const stopClick = e => e.stopPropagation();
 
@@ -169,7 +182,7 @@ function drawButtons() {
 
 function draw() {
   const view = currentView();
-  for (const p of panes) { p.paint(view, look, state); p.place(zoomNow, state); }
+  map.paint(view, look, state); map.place(zoomNow, state);
   $("panel").innerHTML = panelHtml(panelArea(), state);
   $("years").textContent = view.kind === "change" ? `${STATS.before} compared with ${STATS.now}` : `Data: ${STATS.now} average`;
   $("chips").innerHTML = state.groups.map((g, i) => `<button class="chip ${g.ramp}" data-i="${i}" aria-label="Remove ${g.name}"><i></i>${g.name} ×</button>`).join("");
@@ -184,7 +197,7 @@ const press = (box, v) => box.querySelectorAll("button").forEach(b => b.setAttri
 /* ---------- settings ---------- */
 const OPTIONS = [
   ["map", "Map", [["share", "Immigrant percentage"], ["change", "Increase / decrease"], ["total", "Number of immigrants"], ["leader", "Largest group besides Mexico"]]],
-  ["split", "Show Texas as", [["region", "Regions"], ["state", "Whole state"]]],
+  ["split", "Show Texas as", [["region", "Regions"], ["county", "Counties"], ["state", "Whole state"]]],
   ["kind", "Search by", [["country", "Country"], ["ancestry", "Ancestry"]]],
   ["cities", "City boundaries", [["true", "On"], ["false", "Off"]]],
   ["theme", "Appearance", [["dark", "Dark"], ["light", "Light"]]],
@@ -203,9 +216,9 @@ $("options").onclick = e => {
   else if (key === "cities") state.cities = v === "true";
   else {
     if (key === "split" && state.split !== v) state.selected = [];
-    if (key === "kind" && state.kind !== v) { state.groups = []; state.kind = v; buildPanes(); }
+    if (key === "kind" && state.kind !== v) { state.groups = []; state.kind = v; }
     /* These two maps describe all immigrants, so a searched group would contradict them. */
-    if (key === "map" && (v === "total" || v === "leader") && state.groups.length) { state.groups = []; buildPanes(); }
+    if (key === "map" && (v === "total" || v === "leader") && state.groups.length) state.groups = [];
     state[key] = v;
   }
   draw();
@@ -243,7 +256,7 @@ function add(d) {
   const ramp = GROUP_RAMPS.find(r => !state.groups.some(g => g.ramp === r));      // a color stays with its group
   state.groups.push({ kind: state.kind, i: d.i, name: d.name, ramp });
   if (state.map === "total" || state.map === "leader") state.map = "share";
-  $("search").value = ""; closeResults(); buildPanes(); draw();
+  $("search").value = ""; closeResults(); draw();
 }
 $("search").oninput = searchNow; $("search").onfocus = searchNow;
 $("search").onkeydown = e => {
@@ -252,7 +265,7 @@ $("search").onkeydown = e => {
   if (e.key === "Escape") closeResults();
 };
 $("results").onclick = e => { const li = e.target.closest("[role=option]"); if (li) add(found[+li.dataset.i]); };
-$("chips").onclick = e => { const b = e.target.closest("button"); if (b) { state.groups.splice(+b.dataset.i, 1); buildPanes(); draw(); } };
+$("chips").onclick = e => { const b = e.target.closest("button"); if (b) { state.groups.splice(+b.dataset.i, 1); draw(); } };
 $("scale").onclick = e => { const b = e.target.closest("button"); if (b) { state.scale = b.dataset.v; draw(); } };
 
 /* ---------- buttons ---------- */
@@ -272,13 +285,12 @@ $("panel").onclick = e => {
 
 /* The same numbers as the map, as a table: works with a keyboard and without color. */
 $("tableButton").onclick = () => {
-  const level = currentLevel(), columns = state.groups.length ? state.groups : [null];
-  const rows = shapesInView().map(s => ({ id: s.id, name: AREAS[s.id].name, cells: columns.map(g => look(s.id, g)) }))
-    .sort((a, b) => (b.cells[0].value ?? -9) - (a.cells[0].value ?? -9));
+  const level = currentLevel();
+  const rows = shapesInView().map(s => ({ id: s.id, name: AREAS[s.id].name, ...look(s.id) })).sort((a, b) => (b.value ?? -9) - (a.value ?? -9));
   $("table").innerHTML = `<button class="clear" data-close>Close</button><h2 id="tableTitle">${{ state: "States", region: "Regions", county: "Counties" }[level]}</h2>
     <p class="foot">${$("years").textContent}. Pick a name to see it on the map.</p>
-    <table><thead><tr><th scope="col">Area</th>${columns.map(g => `<th scope="col">${g ? groupPhrase(g) : "Value on the map"}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map(r => `<tr><td><button data-id="${r.id}">${r.name}</button></td>${r.cells.map(c => `<td>${c.text}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    <table><thead><tr><th scope="col">Area</th><th scope="col">${state.groups.length === 1 ? groupPhrase(state.groups[0]) : "Value on the map"}</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td><button data-id="${r.id}">${r.name}</button></td><td>${r.text}</td></tr>`).join("")}</tbody></table>`;
   $("table").showModal();
 };
 $("table").onclick = e => {
@@ -286,5 +298,8 @@ $("table").onclick = e => {
   if (e.target.dataset.id || "close" in e.target.dataset || e.target === $("table")) $("table").close();
 };
 
-addEventListener("resize", () => panes.forEach(p => p.place(zoomNow, state)));
-buildPanes(); draw();
+map = new TexasMap($("map"), events);
+map.svg.call(zoom).on("dblclick.zoom", null);
+addLasso(map);
+addEventListener("resize", () => map.place(zoomNow, state));
+draw();

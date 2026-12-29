@@ -7,20 +7,20 @@ Where the tabs disagreed, the **Specifics** tab won because it was edited last.
 | Conflict | What I did | Easy to change? |
 |---|---|---|
 | "Don't consider metro line info" vs. "hovering shows the metro area" | Metro is a name in the tooltip and panel only. No metro statistics or borders. | Yes |
-| Several groups in different colors with separate keys vs. "overlapping colors turn muddy, use side-by-side maps" | Both: side-by-side maps, each with its own color and key, on the same scale. Up to 4. | Harder |
+| Several groups in different colors with separate keys vs. "overlapping colors turn muddy, use side-by-side maps" | One map with stripes where more than one group lives, as you asked in round 2. Stripes keep colors apart, so they never blend. Up to 4 groups. | Harder |
 | Dragging moves the map vs. dragging selects areas | Drag moves. Shift+drag, or the Select area button, selects. | Yes |
 | "Search is countries only" vs. the Ancestry/Country setting | The search bar follows the setting. It never searches counties; the Table button lists places. | Yes |
 | 24 planning regions vs. PUMA regions | PUMA regions (71). | Harder |
 | Two map choices (percentage, increase/decrease) vs. four in Key Info | All four are in Settings. | Yes |
 | "Brighter means more" vs. "white for no change" | Applies to percentages. The change map runs red, white, green, so white is the middle there. | Yes |
-| Red and green vs. people who can't tell them apart | Kept red and green, and added arrows. | Yes |
+| Red and green vs. people who can't tell them apart | Kept red and green. The arrows were removed at your request, so for color-blind readers the tooltip, panel and table say "Up" or "Down" in words. | Yes |
 
 ## Map
 
 | Rule | Status |
 |---|---|
 | Black background, dark mode by default | Done |
-| Start with regions, fade into counties while zooming | Done, between 2x and 3x zoom |
+| Start with regions, fade into counties while zooming | Done, slowly between 1.1x and 4.2x zoom |
 | Log-style scale for searched groups | Done |
 | Smooth gradient, 0% left, 100% right | Done. The default map stops at 30%+, as the doc's later note asks |
 | Default is foreign-born percentage | Done |
@@ -46,12 +46,13 @@ Where the tabs disagreed, the **Specifics** tab won because it was edited last.
 | Main industries, labeled as everyone's | Done |
 | Advanced toggle: language, ancestry, education, income, poverty | Done |
 | Industries by country of birth | Done, by region |
-| Income as a histogram | Done with the Census brackets, which are not equally wide |
-| Count and margin beside every percentage | Done. In the income, education and poverty charts the count appears on hover |
+| A searched group shows only its own information | Done, for countries and ancestries: industries, arrival, income, education, poverty, English |
+| Income as a histogram | Done. Brackets are not equally wide, so the area of a bar shows the share. Education and poverty are columns or bars, because their answers have no width |
+| Count and margin beside every percentage | Done. For charts, open "Numbers and margins" or hover |
 
 ## Settings, top right
 
-State/Region, Dark/Light, City boundaries (neon), Ancestry/Country and Map are all there with your defaults. City boundaries start off.
+Regions/Counties/Whole state, Dark/Light, City boundaries, Ancestry/Country and Map are all there with your defaults. City boundaries start off. They are bright yellow (purple in light mode) instead of neon, and follow whole counties.
 
 ## Data rules
 

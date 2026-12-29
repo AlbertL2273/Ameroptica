@@ -3,7 +3,7 @@
 Read this next to the code. Each step says what happens, why, and what to try. The idea to hold on to: **you should be able to take any number on the map and trace it back to the Census.**
 
 ```
-Census files -> step 1 -> step 2: database -> step 3: jobs -> step 4: small web files -> the map
+Census files -> step 1 -> step 2: database -> step 3: profiles -> step 4: small web files -> the map
 ```
 
 ## Step 1. Download the data (`pipeline/step1_download.py`)
@@ -55,19 +55,23 @@ Every estimate comes from a survey. `46,320 ± 3,402` means the true number is p
 - **Adding areas:** square the margins, add, take the square root. The errors partly cancel. Ten counties of 40 ± 50 become 400 ± 158, so the CV falls from 76% to 24%.
 - **Did it really change?** Only if the change is bigger than its own margin.
 
-## Step 3. Jobs by country of birth (`pipeline/step3_jobs_from_pums.py`)
+## Step 3. A profile of each group (`pipeline/step3_profiles_from_pums.py`)
 
-No published table says what industries Vietnamese-born people work in by area. **PUMS** can, because it is the survey itself: one row per anonymous person. Two rules: add up the weight `PWGTP` instead of counting rows, and get the margin by repeating the sum with 80 spare weights.
+Search Vietnam, click a county, and the panel describes only people born in Vietnam: their industries, income, education, poverty, arrival and English. No published table has that by area. **PUMS** does, because it is the survey itself: one row per anonymous person. Two rules: add up the weight `PWGTP` instead of counting rows, and get the margin by repeating the sum with 80 spare weights.
 
-The smallest area in PUMS is a PUMA. A small county therefore shows its region's jobs, and says so.
+The smallest area in PUMS is a PUMA. A small county therefore shows its region's profile, and says so.
+
+This step had a trap. Counting "Spaniard" from the ancestry question gave more than twice the published number, because the published table uses the Hispanic origin question. Each ancestry now uses its own table's question. A group still more than 25% off is left out.
 
 Checking one source against another: PUMS gives 5,285,758 foreign-born Texans and the published table 5,302,466, a difference of 0.3%.
 
 ## Step 4. Export for the website (`pipeline/step4_export_for_web.py`)
 
-A web page can't open the database, so this writes two files: `stats.js` (numbers) and `shapes.js` (outlines). Counts under 50 for a country, ancestry or language are removed here, so they never reach the website.
+A web page can't open the database, so this writes three files: `stats.js` (numbers), `profiles.js` (step 3) and `shapes.js` (outlines). Counts under 50 for a country, ancestry or language, and for any answer in a profile, are removed here, so they never reach the website.
 
-It also stops with an error if any county shape has no matching numbers. That is the most common silent failure in map projects.
+**City boundaries are whole counties.** A county belongs to a city if at least a quarter of the city's land is in it, so the outline always follows the map's borders. Dallas and Irving share one outline because both sit in Dallas County.
+
+The script also stops with an error if any county shape has no matching numbers. That is the most common silent failure in map projects.
 
 ## Step 5. The map (`web/js/`)
 
@@ -75,13 +79,19 @@ It also stops with an error if any county shape has no matching numbers. That is
 |---|---|
 | `numbers.js` | All arithmetic: sums, margins, shares, change. **Read this one closely.** |
 | `colors.js` | Turns a number into a color, and draws the key |
-| `map.js` | Draws shapes, fades regions into counties |
+| `map.js` | Draws shapes, stripes and circles, fades regions into counties |
 | `panel.js` | The statistics at the side |
 | `main.js` | Remembers your choices and redraws |
 
 Everything runs from one object called `state`. Each click changes it, then `draw()` redraws. If something looks wrong, check `state` first: open the browser console and type `state`.
 
 The function `look()` in `main.js` decides how one area appears. The map, the tooltip and the table all use it, so they can't disagree.
+
+**Why counties used to pop in, and don't now.** The fade happened over a short stretch of zoom, and lines and colors changed together. Now the county lines come in first (1.1x to 2.6x zoom) and the colors change slowly behind them (1.4x to 4.2x). Clicks switch from regions to counties at 2.8x.
+
+**Several groups on one map.** Where two or more groups have a reliable number, the area is striped, one color each. The shade of a stripe is that group's share; the width means nothing. A plain color means only one group is reliable there. The others may still live there in numbers too small or uncertain to draw, and the tooltip says so.
+
+**Reading the income histogram.** The Census brackets have different widths, so the **area** of a bar is the share of people, not its height. Otherwise "$100k to $150k" would look big just for being wide.
 
 **Why the two color scales differ.** Texas regions run from 2.8% to 30.5% foreign-born, so the default scale stops at 30%. On 0-100% nearly everything would be the same dark blue. A searched group uses stops at 0, 1, 3, 10, 30 and 100%, where each step is about triple the last.
 
@@ -93,6 +103,7 @@ The function `look()` in `main.js` decides how one area appears. The map, the to
 - Every region equals the counties inside it.
 - Joining Harris's 39 PUMAs gives back Harris County.
 - All countries add up to all immigrants.
+- Each profile's answers add up to everyone asked, and its size is close to the published count.
 - The worked examples above give the same answers in the map's code.
 
 The clicks were also tested in a real browser: search, compare, zoom, box select, nation view and settings.

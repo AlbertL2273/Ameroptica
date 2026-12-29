@@ -66,15 +66,39 @@ def test_country_names_match_the_right_column():
             "SELECT estimate FROM measurements WHERE area_id='48201' AND period=? AND group_id=?", period, "country:" + country)
 
 
+def web_file(name):
+    text = (WEB_DATA / name).read_text(encoding="utf-8")
+    return json.loads(text[text.index("{"):].rstrip().rstrip(";"))
+
+
 def test_small_counts_never_reach_the_website():
-    text = (WEB_DATA / "stats.js").read_text(encoding="utf-8")
-    stats = json.loads(text[text.index("{"):].rstrip().rstrip(";"))
+    stats = web_file("stats.js")
     for area in stats["areas"].values():
         for key in ("country", "ancestry", "language", "country_before"):
             for value in area.get(key, {}).values():
                 assert value == -1 or value[0] >= MIN_COUNT
-        for jobs in area.get("jobs", {}).values():
-            assert all(j[1] >= MIN_COUNT for j in jobs)
+    for groups in web_file("profiles.js")["areas"].values():
+        for profile in groups.values():
+            for everyone, answers in profile.values():
+                for value in [everyone, *answers]:
+                    assert value in (0, -1) or value[0] >= MIN_COUNT
+
+
+def test_profiles_match_the_published_counts():
+    """The survey records are a sample of the published survey, so a group's size should come out close, not equal."""
+    rows = db.execute("""SELECT p.group_id, p.estimate, m.estimate FROM profiles p JOIN measurements m USING (area_id, group_id)
+                         WHERE p.area_id='48' AND p.topic='size' AND p.answer='All' AND m.period=?""", (NOW,)).fetchall()
+    assert len(rows) > 200
+    for group, ours, published in rows:
+        assert abs(ours - published) <= 0.25 * published, group
+
+
+def test_profile_answers_add_up():
+    """Every person gives exactly one answer per topic, so the answers must add up to everyone asked."""
+    off = one("""SELECT COUNT(*) FROM (SELECT SUM(CASE WHEN answer='All' THEN estimate ELSE 0 END) whole,
+                 SUM(CASE WHEN answer='All' THEN 0 ELSE estimate END) parts FROM profiles WHERE topic != 'size'
+                 GROUP BY area_id, group_id, topic) WHERE whole != parts""")
+    assert off == 0
 
 
 if __name__ == "__main__":

@@ -4,6 +4,10 @@ An interactive map of where immigrants in Texas come from and where they live, u
 
 ![The default map: foreign-born share by region](docs/map.png)
 
+Search several groups and the areas they share turn striped:
+
+![Vietnam and India on one map](docs/stripes.png)
+
 **See it:** download this repo (Code > Download ZIP), unzip it, and double-click `web/index.html`. Nothing to install.
 
 **Understand it:** read [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md). It goes through every step, why it was done that way, and what to try yourself.
@@ -24,7 +28,7 @@ You need Python 3.11 or newer. No Census API key is needed. The download is abou
 pip install -r requirements.txt
 python pipeline/step1_download.py
 python pipeline/step2_build_database.py
-python pipeline/step3_jobs_from_pums.py
+python pipeline/step3_profiles_from_pums.py
 python pipeline/step4_export_for_web.py
 python tests/test_data.py
 node tests/test_numbers.js

@@ -2,7 +2,8 @@
 
 A web page can't open our database, so we export exactly what the map needs:
     web/data/stats.js    numbers for every state, region and county
-    web/data/shapes.js   outlines (GeoJSON) for states, regions, counties and big cities
+    web/data/profiles.js jobs, income and more for each nationality and ancestry, by region
+    web/data/shapes.js   outlines (GeoJSON) for states, regions and counties, and where big cities are
 
 This is also where the privacy rule is applied: a count of people from one country, ancestry
 or language that is under MIN_COUNT never reaches the website. It is written as -1, "too few to show".
@@ -67,11 +68,6 @@ def export_stats(db):
         else:
             areas[area].setdefault(slot, [None] * len(names[category]))[index[group]] = [estimate, moe]
 
-    for area, who, industry, estimate, moe in db.execute(
-            "SELECT area, who, industry, estimate, moe FROM jobs_by_birthplace ORDER BY estimate DESC"):
-        key = "all" if who == "All immigrants" else str(index["country:" + who])
-        areas[area].setdefault("jobs", {}).setdefault(key, []).append([index["industry:" + industry], estimate, round(moe)])
-
     write("stats.js", "AMEROPTICA_STATS", {
         "now": NOW, "before": BEFORE, "maxCv": MAX_CV, "minCount": MIN_COUNT, "lists": names,
         "ancestrySource": [sources["ancestry:" + n] for n in names["ancestry"]],
@@ -79,6 +75,34 @@ def export_stats(db):
             """SELECT group_id FROM measurements WHERE group_id LIKE 'country:%' GROUP BY group_id
                HAVING SUM(period = ?) = 0""", (BEFORE,))}),
         "areas": areas})
+
+
+def export_profiles(db):
+    """{area: {group: {topic: [everyone asked, [answer 1, answer 2, ...]]}}}, answers in the order of `topics`."""
+    from step2_build_database import INDUSTRIES
+    from step3_profiles_from_pums import TOPICS
+    topics = {**TOPICS, "industry": list(INDUSTRIES.values())}
+    place = {(t, a): i for t, names in topics.items() for i, a in enumerate(names)}
+    out = {}
+    for area, group, topic, answer, e, moe in db.execute("SELECT area_id, group_id, topic, answer, estimate, moe FROM profiles"):
+        profile = out.setdefault(area, {}).setdefault(group, {})
+        if topic == "size":
+            continue
+        slot = profile.setdefault(topic, [None, [0] * len(topics[topic])])
+        pair = [e, round(moe)] if e >= MIN_COUNT else -1        # the same privacy rule as everywhere else
+        if answer == "All":
+            slot[0] = pair
+        else:
+            slot[1][place[topic, answer]] = pair
+    write("profiles.js", "AMEROPTICA_PROFILES", {"topics": topics, "areas": out})
+
+
+def county_outline(city, counties):
+    """Snap a city to whole counties: every county holding at least a quarter of the city's land.
+    Houston becomes Harris County. Amarillo becomes Potter and Randall, which share it."""
+    flat_city, flat = city.to_crs(3083), counties.to_crs(3083)       # EPSG 3083 measures Texas areas fairly
+    part = flat.geometry.intersection(flat_city.geometry.iloc[0]).area / flat_city.area.iloc[0]
+    return counties[part >= 0.25]
 
 
 def tidy(shape, grid):
@@ -104,14 +128,21 @@ def export_shapes(db):
     cities = gpd.read_file(RAW / "cities.zip")
     cities = cities[cities.NAME.isin(CITIES) & (cities.LSAD == "25")].copy()      # 25 = city
     assert len(cities) == len(CITIES), sorted(set(CITIES) - set(cities.NAME))
-    cities.geometry = cities.geometry.simplify(0.002)
+    outlines = {}                  # Dallas and Irving share a county, so it is drawn once
+    for name in cities.NAME:
+        inside = county_outline(cities[cities.NAME == name], counties)
+        outlines.setdefault(tuple(sorted(inside.GEOID)), []).append(name)
+    middle = cities.to_crs(3083).centroid.to_crs(4326)
+    cities["at"] = [[round(p.x, 3), round(p.y, 3)] for p in middle]
     cities["order"] = cities.NAME.map(CITIES.index)
     cities = cities.sort_values("order")
     write("shapes.js", "AMEROPTICA_SHAPES", {
         "state": features(states[states.STATEFP != STATE], states.STATEFP[states.STATEFP != STATE], 0.01) + features(texas, [STATE]),
         "region": features(regions, regions.index),
         "county": features(counties, counties.GEOID),
-        "city": features(cities, cities.NAME),
+        "city": [{"name": n, "at": at} for n, at in zip(cities.NAME, cities["at"])],
+        "cityCounties": [f for ids, names in outlines.items()
+                         for f in features(counties[counties.GEOID.isin(ids)].dissolve(), [" and ".join(names)])],
     })
 
 
@@ -119,4 +150,5 @@ if __name__ == "__main__":
     WEB_DATA.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(DB)
     export_stats(connection)
+    export_profiles(connection)
     export_shapes(connection)
