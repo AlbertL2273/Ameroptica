@@ -2,6 +2,20 @@
 
 Where the tabs disagreed, the **Specifics** tab won because it was edited last.
 
+## Changes you asked for on December 29, 2026
+
+These replace the older rules in the Google Docs.
+
+| Older rule or version | Rule now | Good to know |
+|---|---|---|
+| Neon city boundaries on the real city limits | Bright, not neon, and drawn along whole counties | A county counts if at least a quarter of the city's land is in it, so an outline can be much bigger than the city |
+| Up and down arrows on the change map | Color only | "Up" and "Down" stay as words in the text |
+| Income as bars | A histogram | Under "Show advanced info" |
+| Counties appeared suddenly while zooming | Lines first, then colors, slowly | |
+| "Show Texas as" regions or whole state | Also counties | More counties than regions are hatched, because small counts are less certain |
+| A search still listed other groups in the panel | Only the searched groups | Small counties show their region's jobs and income. 16 small groups have none, listed in the [data dictionary](DATA_DICTIONARY.md) |
+| One map per group, side by side | One map with stripes | Stripes appear only where at least two groups have reliable numbers |
+
 ## Conflicts I had to settle
 
 | Conflict | What I did | Easy to change? |
