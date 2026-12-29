@@ -1,0 +1,255 @@
+county_fips,county_name,area_id,area_name,area_type,counties_in_area,pumas_in_area,pumas_touching_county
+48001,Anderson County,A48001,Anderson County + 1 more,whole-county group,2,1,4801800
+48003,Andrews County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48005,Angelina County,A48005,Angelina County + 1 more,whole-county group,2,1,4804000
+48007,Aransas County,A48007,Aransas County + 3 more,whole-county group,4,1,4806500
+48009,Archer County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48011,Armstrong County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48013,Atascosa County,A48013,Atascosa County + 3 more,whole-county group,4,1,4806100
+48015,Austin County,A48015,Austin County + 4 more,whole-county group,5,1,4805000
+48017,Bailey County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48019,Bandera County,A48013,Atascosa County + 3 more,whole-county group,4,1,4806100
+48021,Bastrop County,A48021,Bastrop County + 3 more,whole-county group,4,1,4805100
+48023,Baylor County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48025,Bee County,A48007,Aransas County + 3 more,whole-county group,4,1,4806500
+48027,Bell County,A48027,Bell County,single county,1,2,4803501 4803502
+48029,Bexar County,A48029,Bexar County,single county,1,16,4805901 4805902 4805903 4805904 4805905 4805906 4805907 4805908 4805909 4805910 4805911 4805912 4805913 4805914 4805915 4805916
+48031,Blanco County,A48031,Blanco County + 3 more,whole-county group,4,1,4806000
+48033,Borden County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48035,Bosque County,A48035,Bosque County + 5 more,whole-county group,6,1,4803700
+48037,Bowie County,A48037,Bowie County + 1 more,whole-county group,2,1,4801100
+48039,Brazoria County,A48039,Brazoria County,single county,1,3,4804801 4804802 4804803
+48041,Brazos County,A48041,Brazos County,single county,1,2,4807401 4807402
+48043,Brewster County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48045,Briscoe County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48047,Brooks County,A48047,Brooks County + 5 more,whole-county group,6,1,4807700
+48049,Brown County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48051,Burleson County,A48051,Burleson County + 6 more,whole-county group,7,1,4803600
+48053,Burnet County,A48053,Burnet County + 6 more,whole-county group,7,1,4803400
+48055,Caldwell County,A48021,Bastrop County + 3 more,whole-county group,4,1,4805100
+48057,Calhoun County,A48057,Calhoun County + 1 more,whole-county group,2,1,4805600
+48059,Callahan County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48061,Cameron County,A48061,Cameron County,single county,1,3,4806701 4806702 4806703
+48063,Camp County,A48063,Camp County + 3 more,whole-county group,4,1,4801300
+48065,Carson County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48067,Cass County,A48037,Bowie County + 1 more,whole-county group,2,1,4801100
+48069,Castro County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48071,Chambers County,A48071,Chambers County + 1 more,whole-county group,2,1,4804400
+48073,Cherokee County,A48073,Cherokee County + 2 more,whole-county group,3,1,4801700
+48075,Childress County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48077,Clay County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48079,Cochran County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48081,Coke County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48083,Coleman County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48085,Collin County,A48085,Collin County,single county,1,8,4801901 4801902 4801903 4801904 4801905 4801907 4801908 4801909
+48087,Collingsworth County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48089,Colorado County,A48015,Austin County + 4 more,whole-county group,5,1,4805000
+48091,Comal County,A48091,Comal County,single county,1,1,4805800
+48093,Comanche County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48095,Concho County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48097,Cooke County,A48097,Cooke County + 2 more,whole-county group,3,1,4800800
+48099,Coryell County,A48053,Burnet County + 6 more,whole-county group,7,1,4803400
+48101,Cottle County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48103,Crane County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48105,Crockett County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48107,Crosby County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48109,Culberson County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48111,Dallam County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48113,Dallas County,A48113,Dallas County,single county,1,22,4802301 4802302 4802303 4802304 4802305 4802306 4802307 4802308 4802309 4802310 4802311 4802312 4802313 4802314 4802315 4802316 4802317 4802318 4802319 4802320 4802321 4802322
+48115,Dawson County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48117,Deaf Smith County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48119,Delta County,A48119,Delta County + 6 more,whole-county group,7,1,4801000
+48121,Denton County,A48121,Denton County,single county,1,6,4802001 4802002 4802003 4802004 4802005 4802006
+48123,DeWitt County,A48123,DeWitt County + 6 more,whole-county group,7,1,4805500
+48125,Dickens County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48127,Dimmit County,A48127,Dimmit County + 6 more,whole-county group,7,1,4807600
+48129,Donley County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48131,Duval County,A48127,Dimmit County + 6 more,whole-county group,7,1,4807600
+48133,Eastland County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48135,Ector County,A48135,Ector County,single county,1,1,4803100
+48137,Edwards County,A48137,Edwards County + 6 more,whole-county group,7,1,4807500
+48139,Ellis County,A48139,Ellis County,single county,1,1,4802101
+48141,El Paso County,A48141,El Paso County,single county,1,6,4803305 4803306 4803307 4803308 4803309 4803310
+48143,Erath County,A48143,Erath County + 3 more,whole-county group,4,1,4802200
+48145,Falls County,A48035,Bosque County + 5 more,whole-county group,6,1,4803700
+48147,Fannin County,A48097,Cooke County + 2 more,whole-county group,3,1,4800800
+48149,Fayette County,A48021,Bastrop County + 3 more,whole-county group,4,1,4805100
+48151,Fisher County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48153,Floyd County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48155,Foard County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48157,Fort Bend County,A48157,Fort Bend County,single county,1,6,4804901 4804902 4804903 4804904 4804906 4804907
+48159,Franklin County,A48119,Delta County + 6 more,whole-county group,7,1,4801000
+48161,Freestone County,A48035,Bosque County + 5 more,whole-county group,6,1,4803700
+48163,Frio County,A48013,Atascosa County + 3 more,whole-county group,4,1,4806100
+48165,Gaines County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48167,Galveston County,A48167,Galveston County,single county,1,2,4804701 4804702
+48169,Garza County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48171,Gillespie County,A48031,Blanco County + 3 more,whole-county group,4,1,4806000
+48173,Glasscock County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48175,Goliad County,A48123,DeWitt County + 6 more,whole-county group,7,1,4805500
+48177,Gonzales County,A48123,DeWitt County + 6 more,whole-county group,7,1,4805500
+48179,Gray County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48181,Grayson County,A48097,Cooke County + 2 more,whole-county group,3,1,4800800
+48183,Gregg County,A48183,Gregg County,single county,1,1,4801600
+48185,Grimes County,A48051,Burleson County + 6 more,whole-county group,7,1,4803600
+48187,Guadalupe County,A48187,Guadalupe County,single county,1,1,4805700
+48189,Hale County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48191,Hall County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48193,Hamilton County,A48053,Burnet County + 6 more,whole-county group,7,1,4803400
+48195,Hansford County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48197,Hardeman County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48199,Hardin County,A48199,Hardin County + 1 more,whole-county group,2,1,4804200
+48201,Harris County,A48201,Harris County,single county,1,39,4804601 4804602 4804603 4804604 4804605 4804606 4804607 4804608 4804609 4804610 4804611 4804612 4804613 4804614 4804615 4804616 4804617 4804618 4804619 4804620 4804621 4804622 4804623 4804624 4804625 4804626 4804627 4804628 4804629 4804630 4804631 4804633 4804634 4804635 4804636 4804637 4804638 4804639 4804640
+48203,Harrison County,A48203,Harrison County + 2 more,whole-county group,3,1,4801200
+48205,Hartley County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48207,Haskell County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48209,Hays County,A48209,Hays County,single county,1,2,4805401 4805402
+48211,Hemphill County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48213,Henderson County,A48001,Anderson County + 1 more,whole-county group,2,1,4801800
+48215,Hidalgo County,A48215,Hidalgo County,single county,1,7,4806801 4806802 4806803 4806804 4806805 4806806 4806807
+48217,Hill County,A48035,Bosque County + 5 more,whole-county group,6,1,4803700
+48219,Hockley County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48221,Hood County,A48143,Erath County + 3 more,whole-county group,4,1,4802200
+48223,Hopkins County,A48119,Delta County + 6 more,whole-county group,7,1,4801000
+48225,Houston County,A48225,Houston County + 4 more,whole-county group,5,1,4803900
+48227,Howard County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48229,Hudspeth County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48231,Hunt County,A48231,Hunt County + 1 more,whole-county group,2,1,4800900
+48233,Hutchinson County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48235,Irion County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48237,Jack County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48239,Jackson County,A48123,DeWitt County + 6 more,whole-county group,7,1,4805500
+48241,Jasper County,A48241,Jasper County + 5 more,whole-county group,6,1,4804100
+48243,Jeff Davis County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48245,Jefferson County,A48245,Jefferson County,single county,1,2,4804301 4804302
+48247,Jim Hogg County,A48127,Dimmit County + 6 more,whole-county group,7,1,4807600
+48249,Jim Wells County,A48047,Brooks County + 5 more,whole-county group,6,1,4807700
+48251,Johnson County,A48251,Johnson County,single county,1,1,4802102
+48253,Jones County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48255,Karnes County,A48123,DeWitt County + 6 more,whole-county group,7,1,4805500
+48257,Kaufman County,A48257,Kaufman County,single county,1,1,4801400
+48259,Kendall County,A48031,Blanco County + 3 more,whole-county group,4,1,4806000
+48261,Kenedy County,A48047,Brooks County + 5 more,whole-county group,6,1,4807700
+48263,Kent County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48265,Kerr County,A48031,Blanco County + 3 more,whole-county group,4,1,4806000
+48267,Kimble County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48269,King County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48271,Kinney County,A48137,Edwards County + 6 more,whole-county group,7,1,4807500
+48273,Kleberg County,A48047,Brooks County + 5 more,whole-county group,6,1,4807700
+48275,Knox County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48277,Lamar County,A48119,Delta County + 6 more,whole-county group,7,1,4801000
+48279,Lamb County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48281,Lampasas County,A48053,Burnet County + 6 more,whole-county group,7,1,4803400
+48283,La Salle County,A48127,Dimmit County + 6 more,whole-county group,7,1,4807600
+48285,Lavaca County,A48123,DeWitt County + 6 more,whole-county group,7,1,4805500
+48287,Lee County,A48021,Bastrop County + 3 more,whole-county group,4,1,4805100
+48289,Leon County,A48051,Burleson County + 6 more,whole-county group,7,1,4803600
+48291,Liberty County,A48071,Chambers County + 1 more,whole-county group,2,1,4804400
+48293,Limestone County,A48035,Bosque County + 5 more,whole-county group,6,1,4803700
+48295,Lipscomb County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48297,Live Oak County,A48047,Brooks County + 5 more,whole-county group,6,1,4807700
+48299,Llano County,A48053,Burnet County + 6 more,whole-county group,7,1,4803400
+48301,Loving County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48303,Lubbock County,A48303,Lubbock County,single county,1,2,4800501 4800502
+48305,Lynn County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48307,McCulloch County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48309,McLennan County,A48309,McLennan County,single county,1,2,4803801 4803802
+48311,McMullen County,A48127,Dimmit County + 6 more,whole-county group,7,1,4807600
+48313,Madison County,A48051,Burleson County + 6 more,whole-county group,7,1,4803600
+48315,Marion County,A48203,Harrison County + 2 more,whole-county group,3,1,4801200
+48317,Martin County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48319,Mason County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48321,Matagorda County,A48015,Austin County + 4 more,whole-county group,5,1,4805000
+48323,Maverick County,A48137,Edwards County + 6 more,whole-county group,7,1,4807500
+48325,Medina County,A48013,Atascosa County + 3 more,whole-county group,4,1,4806100
+48327,Menard County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48329,Midland County,A48329,Midland County,single county,1,1,4803000
+48331,Milam County,A48051,Burleson County + 6 more,whole-county group,7,1,4803600
+48333,Mills County,A48053,Burnet County + 6 more,whole-county group,7,1,4803400
+48335,Mitchell County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48337,Montague County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48339,Montgomery County,A48339,Montgomery County,single county,1,4,4804501 4804502 4804503 4804504
+48341,Moore County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48343,Morris County,A48119,Delta County + 6 more,whole-county group,7,1,4801000
+48345,Motley County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48347,Nacogdoches County,A48005,Angelina County + 1 more,whole-county group,2,1,4804000
+48349,Navarro County,A48035,Bosque County + 5 more,whole-county group,6,1,4803700
+48351,Newton County,A48241,Jasper County + 5 more,whole-county group,6,1,4804100
+48353,Nolan County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48355,Nueces County,A48355,Nueces County,single county,1,3,4806601 4806603 4806604
+48357,Ochiltree County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48359,Oldham County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48361,Orange County,A48199,Hardin County + 1 more,whole-county group,2,1,4804200
+48363,Palo Pinto County,A48143,Erath County + 3 more,whole-county group,4,1,4802200
+48365,Panola County,A48073,Cherokee County + 2 more,whole-county group,3,1,4801700
+48367,Parker County,A48367,Parker County,single county,1,1,4802400
+48369,Parmer County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48371,Pecos County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48373,Polk County,A48225,Houston County + 4 more,whole-county group,5,1,4803900
+48375,Potter County,A48375,Potter County,single county,1,1,4800200
+48377,Presidio County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48379,Rains County,A48063,Camp County + 3 more,whole-county group,4,1,4801300
+48381,Randall County,A48381,Randall County,single county,1,1,4800300
+48383,Reagan County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48385,Real County,A48137,Edwards County + 6 more,whole-county group,7,1,4807500
+48387,Red River County,A48119,Delta County + 6 more,whole-county group,7,1,4801000
+48389,Reeves County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48391,Refugio County,A48007,Aransas County + 3 more,whole-county group,4,1,4806500
+48393,Roberts County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48395,Robertson County,A48051,Burleson County + 6 more,whole-county group,7,1,4803600
+48397,Rockwall County,A48231,Hunt County + 1 more,whole-county group,2,1,4800900
+48399,Runnels County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48401,Rusk County,A48073,Cherokee County + 2 more,whole-county group,3,1,4801700
+48403,Sabine County,A48241,Jasper County + 5 more,whole-county group,6,1,4804100
+48405,San Augustine County,A48241,Jasper County + 5 more,whole-county group,6,1,4804100
+48407,San Jacinto County,A48225,Houston County + 4 more,whole-county group,5,1,4803900
+48409,San Patricio County,A48007,Aransas County + 3 more,whole-county group,4,1,4806500
+48411,San Saba County,A48053,Burnet County + 6 more,whole-county group,7,1,4803400
+48413,Schleicher County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48415,Scurry County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48417,Shackelford County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48419,Shelby County,A48241,Jasper County + 5 more,whole-county group,6,1,4804100
+48421,Sherman County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48423,Smith County,A48423,Smith County,single county,1,2,4801501 4801502
+48425,Somervell County,A48143,Erath County + 3 more,whole-county group,4,1,4802200
+48427,Starr County,A48127,Dimmit County + 6 more,whole-county group,7,1,4807600
+48429,Stephens County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48431,Sterling County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48433,Stonewall County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48435,Sutton County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48437,Swisher County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48439,Tarrant County,A48439,Tarrant County,single county,1,16,4802501 4802502 4802503 4802504 4802505 4802506 4802507 4802508 4802509 4802510 4802511 4802512 4802513 4802514 4802515 4802516
+48441,Taylor County,A48441,Taylor County,single county,1,1,4802700
+48443,Terrell County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48445,Terry County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48447,Throckmorton County,A48049,Brown County + 17 more,whole-county group,18,1,4802600
+48449,Titus County,A48119,Delta County + 6 more,whole-county group,7,1,4801000
+48451,Tom Green County,A48451,Tom Green County,single county,1,1,4802900
+48453,Travis County,A48453,Travis County,single county,1,9,4805301 4805302 4805303 4805304 4805305 4805306 4805307 4805308 4805309
+48455,Trinity County,A48225,Houston County + 4 more,whole-county group,5,1,4803900
+48457,Tyler County,A48241,Jasper County + 5 more,whole-county group,6,1,4804100
+48459,Upshur County,A48203,Harrison County + 2 more,whole-county group,3,1,4801200
+48461,Upton County,A48033,Borden County + 19 more,whole-county group,20,1,4807200
+48463,Uvalde County,A48137,Edwards County + 6 more,whole-county group,7,1,4807500
+48465,Val Verde County,A48137,Edwards County + 6 more,whole-county group,7,1,4807500
+48467,Van Zandt County,A48063,Camp County + 3 more,whole-county group,4,1,4801300
+48469,Victoria County,A48057,Calhoun County + 1 more,whole-county group,2,1,4805600
+48471,Walker County,A48225,Houston County + 4 more,whole-county group,5,1,4803900
+48473,Waller County,A48015,Austin County + 4 more,whole-county group,5,1,4805000
+48475,Ward County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48477,Washington County,A48051,Burleson County + 6 more,whole-county group,7,1,4803600
+48479,Webb County,A48479,Webb County,single county,1,2,4806301 4806302
+48481,Wharton County,A48015,Austin County + 4 more,whole-county group,5,1,4805000
+48483,Wheeler County,A48011,Armstrong County + 23 more,whole-county group,24,1,4800100
+48485,Wichita County,A48485,Wichita County,single county,1,1,4800700
+48487,Wilbarger County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48489,Willacy County,A48047,Brooks County + 5 more,whole-county group,6,1,4807700
+48491,Williamson County,A48491,Williamson County,single county,1,4,4805201 4805202 4805203 4805204
+48493,Wilson County,A48123,DeWitt County + 6 more,whole-county group,7,1,4805500
+48495,Winkler County,A48003,Andrews County + 11 more,whole-county group,12,1,4807300
+48497,Wise County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48499,Wood County,A48063,Camp County + 3 more,whole-county group,4,1,4801300
+48501,Yoakum County,A48017,Bailey County + 13 more,whole-county group,14,1,4800400
+48503,Young County,A48009,Archer County + 10 more,whole-county group,11,1,4800600
+48505,Zapata County,A48127,Dimmit County + 6 more,whole-county group,7,1,4807600
+48507,Zavala County,A48137,Edwards County + 6 more,whole-county group,7,1,4807500
