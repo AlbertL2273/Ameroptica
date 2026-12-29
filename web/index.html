@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ameroptica: immigrants in Texas</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Ameroptica</h1>
+  <div id="find">
+    <input id="search" type="text" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+  <div id="chips"></div>
+  <div class="seg" id="scale" role="group" aria-label="Show the group as" hidden>
+    <button data-v="share">Share</button><button data-v="count">Number</button>
+  </div>
+  <div id="settings">
+    <button id="gear" aria-expanded="false" aria-controls="options">Settings</button>
+    <div id="options" hidden></div>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="Map">
+    <div id="tools">
+      <button id="openState"></button>
+      <button id="home"></button>
+      <button id="lasso" aria-pressed="false" title="Drag a box over the map. Holding Shift does the same.">Select area</button>
+      <button id="tableButton">Table</button>
+      <span class="gap"></span>
+      <button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button>
+    </div>
+    <div id="panes"></div>
+    <p id="years"></p>
+    <div id="tip" hidden></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<dialog id="table" aria-labelledby="tableTitle"></dialog>
+<script src="vendor/d3.min.js"></script>
+<script src="data/stats.js"></script>
+<script src="data/shapes.js"></script>
+<script src="js/numbers.js"></script>
+<script src="js/colors.js"></script>
+<script src="js/map.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
