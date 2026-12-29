@@ -1,6 +1,6 @@
 /* COLORS: turns a number into a color, and draws the key that explains it. */
 
-const DARK = () => document.documentElement.dataset.theme === "dark";
+const DARK = () => document.documentElement.dataset.look === "dark";
 
 /* Each ramp is [near zero, middle, highest]. In dark mode brighter means more; light mode flips it. */
 const RAMPS = {

@@ -1,7 +1,7 @@
 /* Colors for both modes live here once; everything below uses the names. */
 :root { --bg:#000; --raised:#0f0f10; --ink:#f5f5f5; --soft:#a3a3a3; --line:#2b2b2d; --edge:#ffffff4d; --hatch:#5c5c5c; --hatchBack:#1b1b1b;
   --neon:#39f5ff; --accent:#338ced; --second:#8a8a8a; --up:#3ddc86; --down:#ff7070; color-scheme:dark; }
-:root[data-theme=light] { --bg:#fff; --raised:#f7f7f7; --ink:#191919; --soft:#5f5f5f; --line:#dedede; --edge:#ffffffcc; --hatch:#b5b5b5; --hatchBack:#efefef;
+:root[data-look=light] { --bg:#fff; --raised:#f7f7f7; --ink:#191919; --soft:#5f5f5f; --line:#dedede; --edge:#ffffffcc; --hatch:#b5b5b5; --hatchBack:#efefef;
   --neon:#c800ff; --accent:#257de0; --second:#8c8c8c; --up:#0a6b36; --down:#b51d1d; color-scheme:light; }
 * { box-sizing:border-box; min-width:0; }
 [hidden] { display:none !important; }
@@ -115,6 +115,8 @@ td button { background:none; border:0; padding:0; min-height:24px; text-align:le
   main { display:block; } #stage { display:block; } #panes { height:66vh; } #panes[data-count="2"] { grid-template:repeat(2,minmax(0,1fr)) / 1fr; }
   aside { border-left:0; border-top:1px solid var(--line); overflow:visible; }
   #find { flex:1 1 100%; order:3; } #chips { order:4; } #scale { order:5; } .key { width:min(230px,58%); left:8px; }
+  #panes:not([data-count="1"]) .key { grid-template-columns:1fr; padding:4px 10px 6px; } #panes:not([data-count="1"]) .ticks { grid-row:auto; }
+  #panes[data-count="3"], #panes[data-count="4"] { height:110vh; }
   button { min-height:42px; } #search { height:42px; font-size:16px; } #results, #options { top:48px; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }

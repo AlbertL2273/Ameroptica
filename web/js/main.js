@@ -190,7 +190,7 @@ const OPTIONS = [
   ["theme", "Appearance", [["dark", "Dark"], ["light", "Light"]]],
 ];
 function drawOptions() {
-  const now = { ...state, theme: document.documentElement.dataset.theme };
+  const now = { ...state, theme: document.documentElement.dataset.look };
   if (!$("options").children.length)
     $("options").innerHTML = OPTIONS.map(([key, title, list]) => `<h2 id="o-${key}">${title}</h2><div class="seg" role="group" aria-labelledby="o-${key}" data-key="${key}">${
       list.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join("")}</div>`).join("");
@@ -199,7 +199,7 @@ function drawOptions() {
 $("options").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   const key = b.parentNode.dataset.key, v = b.dataset.v;
-  if (key === "theme") document.documentElement.dataset.theme = v;
+  if (key === "theme") document.documentElement.dataset.look = v;
   else if (key === "cities") state.cities = v === "true";
   else {
     if (key === "split" && state.split !== v) state.selected = [];
