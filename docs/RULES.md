@@ -2,6 +2,13 @@
 
 Where the tabs disagreed, the **Specifics** tab won because it was edited last.
 
+## Changes you asked for next
+
+| Older version | Rule now | Good to know |
+|---|---|---|
+| Brighter meant more in dark mode | Lighter is less, darker is more, in both modes | "None counted" is now light gray, because zero is the least. "Not enough data" keeps its dark hatching, so it is not read as a high number |
+| Solid yellow city lines (purple in light mode) | Thin off-white dots | A faint dark line sits under the dots, or they would vanish on pale counties |
+
 ## Changes you asked for later on December 29, 2026
 
 | Older version | Rule now | Good to know |
@@ -16,7 +23,7 @@ These replace the older rules in the Google Docs.
 
 | Older rule or version | Rule now | Good to know |
 |---|---|---|
-| Neon city boundaries on the real city limits | Bright, not neon, and drawn along whole counties | A county counts if at least a quarter of the city's land is in it, so an outline can be much bigger than the city |
+| Neon city boundaries on the real city limits | Not neon, and drawn along whole counties | A county counts if at least a quarter of the city's land is in it, so an outline can be much bigger than the city |
 | Up and down arrows on the change map | Color only | "Up" and "Down" stay as words in the text |
 | Income as bars | A histogram | Under "Show advanced info" |
 | Counties appeared suddenly while zooming | Lines first, then colors, slowly | |
@@ -34,7 +41,7 @@ These replace the older rules in the Google Docs.
 | "Search is countries only" vs. the Ancestry/Country setting | The search bar follows the setting. It never searches counties; the Table button lists places. | Yes |
 | 24 planning regions vs. PUMA regions | PUMA regions (71). | Harder |
 | Two map choices (percentage, increase/decrease) vs. four in Key Info | All four are in Settings. | Yes |
-| "Brighter means more" vs. "white for no change" | Applies to percentages. The change map runs red, white, green, so white is the middle there. | Yes |
+| "Brighter means more" vs. "white for no change" | You later flipped the first one: lighter is less. White for no change now fits it. | Yes |
 | Red and green vs. people who can't tell them apart | Kept red and green. The arrows were removed at your request, so for color-blind readers the tooltip, panel and table say "Up" or "Down" in words. | Yes |
 
 ## Map
@@ -74,7 +81,7 @@ These replace the older rules in the Google Docs.
 
 ## Settings, top right
 
-Regions/Counties/Whole state, Dark/Light, City boundaries, Ancestry/Country and Map are all there with your defaults. City boundaries start off. They are bright yellow (purple in light mode) instead of neon, and follow whole counties.
+Regions/Counties/Whole state, Dark/Light, City boundaries, Ancestry/Country and Map are all there with your defaults. City boundaries start off. They are off-white dots instead of neon, and follow whole counties.
 
 ## Data rules
 

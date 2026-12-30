@@ -95,7 +95,9 @@ The function `look()` in `main.js` decides how one area appears. The map, the ho
 
 **Reading the income histogram.** The Census brackets have different widths, so the **area** of a bar is the share of people, not its height. Otherwise "$100k to $150k" would look big just for being wide.
 
-**Why the two color scales differ.** Texas regions run from 2.8% to 30.5% foreign-born, so the default scale stops at 30%. On 0-100% nearly everything would be the same dark blue. A searched group uses stops at 0, 1, 3, 10, 30 and 100%, where each step is about triple the last.
+**Lighter is less, darker is more**, in dark and light mode alike. Dark mode still has its own shades in `RAMPS`: the darkest one has to stand out from a black page.
+
+**Why the two color scales differ.** Texas regions run from 2.8% to 30.5% foreign-born, so the default scale stops at 30%. On 0-100% nearly everything would be the same pale blue. A searched group uses stops at 0, 1, 3, 10, 30 and 100%, where each step is about triple the last.
 
 *Try it:* change `SHARE_MAX` in `colors.js` from `0.30` to `1`, reload, and see your "messy or useless" worry happen.
 

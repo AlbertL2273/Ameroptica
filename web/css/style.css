@@ -1,8 +1,8 @@
 /* Colors for both modes live here once; everything below uses the names. */
-:root { --bg:#000; --raised:#0f0f10; --ink:#f5f5f5; --soft:#a3a3a3; --line:#2b2b2d; --edge:#ffffff4d; --hatch:#5c5c5c; --hatchBack:#1b1b1b;
-  --city:#ffd166; --accent:#338ced; --second:#8a8a8a; --up:#3ddc86; --down:#ff7070; color-scheme:dark; }
+:root { --bg:#000; --raised:#0f0f10; --ink:#f5f5f5; --soft:#a3a3a3; --line:#2b2b2d; --edge:#6d7683b3; --hatch:#5c5c5c; --hatchBack:#1b1b1b;
+  --city:#f4f1ea; --accent:#338ced; --second:#8a8a8a; --region:#4a535f; --up:#3ddc86; --down:#ff7070; color-scheme:dark; }
 :root[data-look=light] { --bg:#fff; --raised:#f7f7f7; --ink:#191919; --soft:#5f5f5f; --line:#dedede; --edge:#ffffffcc; --hatch:#b5b5b5; --hatchBack:#efefef;
-  --city:#7a3bd1; --accent:#257de0; --second:#8c8c8c; --up:#0a6b36; --down:#b51d1d; color-scheme:light; }
+  --city:#ffffff; --accent:#257de0; --second:#8c8c8c; --region:#5f5f5f; --up:#0a6b36; --down:#b51d1d; color-scheme:light; }
 * { box-sizing:border-box; min-width:0; }
 [hidden] { display:none !important; }
 html, body { height:100%; margin:0; }
@@ -47,8 +47,9 @@ main { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,380px); mi
 .areas .scenery { fill:var(--raised) !important; stroke:var(--line); pointer-events:none; }
 .ready :is(.areas, .dots, .words, .countyLines, .regionLines) { transition:opacity .35s ease-out; }
 .lines { fill:none; vector-effect:non-scaling-stroke; pointer-events:none; }
-.countyLines { stroke:var(--edge); stroke-width:.7px; } .regionLines { stroke:var(--soft); stroke-width:1.4px; }
-.cityBack { stroke:var(--bg); stroke-width:5px; } .cityLine { stroke:var(--city); stroke-width:2.4px; }
+.countyLines { stroke:var(--edge); stroke-width:.7px; } .regionLines { stroke:var(--region); stroke-width:1.4px; }
+.cityBack { stroke:#101418; stroke-width:3px; stroke-opacity:.4; } .cityLine { stroke:var(--city); stroke-width:2.2px; stroke-dasharray:.1 4.5; stroke-linecap:round; }
+.back { stroke:var(--bg); stroke-opacity:.75; } .metroBack { stroke-width:2.6px; } .litBack { stroke-width:3.6px; } .pickedBack { stroke-width:5.5px; }
 .metro { stroke:var(--ink); stroke-width:1.4px; stroke-dasharray:4 3; }
 .lit { stroke:var(--ink); stroke-width:1.6px; } .picked { stroke:var(--ink); stroke-width:3px; }
 .hatchBack { fill:var(--hatchBack); } .hatchLine { fill:var(--hatch); }
@@ -66,7 +67,6 @@ main { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,380px); mi
 .row { display:flex; gap:8px; align-items:center; color:var(--soft); margin-top:3px; }
 .sw { display:inline-block; flex:none; width:18px; height:12px; border-radius:2px; }
 .sw.hatched { background:repeating-linear-gradient(45deg,var(--hatch) 0 1.6px,var(--hatchBack) 1.6px 5px); }
-.sw.none { background:var(--hatchBack); border:1px solid var(--line); }
 .sw.ring { width:14px; height:14px; border-radius:50%; border:1px dashed var(--soft); }
 #tip { position:absolute; z-index:10; pointer-events:none; max-width:290px; background:var(--ink); color:var(--bg); border-radius:6px; padding:9px 12px; font-size:15px; line-height:1.35; }
 #tip b { display:block; font-size:16px; } #tip i, td i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }

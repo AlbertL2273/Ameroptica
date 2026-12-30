@@ -87,11 +87,13 @@ class TexasMap {
       this.dots[level] = g.append("g").attr("class", "dots");
       this.words[level] = g.append("g").attr("class", "words");
     }
+    /* Outlines cross pale and dark areas, so each has a contrasting line underneath. */
+    const both = name => { lines(`lines back ${name}Back`, null); lines("lines " + name, null); return g.selectAll(`.${name}, .${name}Back`); };
     this.names = g.append("g").attr("class", "names");
     this.names.selectAll("text").data(CITY).join("text").text(c => c.name);
-    this.picked = lines("lines picked", null);
-    this.metro = lines("lines metro", null);
-    this.lit = lines("lines lit", null);
+    this.picked = both("picked");
+    this.metro = both("metro");
+    this.lit = both("lit");
     this.box = this.svg.append("rect").attr("class", "box").style("display", "none");
     this.key = d3.select(host).append("div").attr("class", "key");
   }

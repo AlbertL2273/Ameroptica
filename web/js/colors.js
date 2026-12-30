@@ -2,13 +2,14 @@
 
 const DARK = () => document.documentElement.dataset.look === "dark";
 
-/* Each ramp is [near zero, middle, highest]. In dark mode brighter means more; light mode flips it. */
+/* Each ramp is [near zero, middle, highest]. Lighter means less and darker means more, in both modes.
+   Dark mode has its own shades: the pale end glares less, and the dark end still stands out from black. */
 const RAMPS = {
-  blue:    { dark: ["#10233c", "#2b7fdc", "#d6e9ff"], light: ["#e4effc", "#4b97ea", "#0c3a78"] },
-  orange:  { dark: ["#351a0c", "#e06a24", "#ffe3d0"], light: ["#fdebdf", "#ef8143", "#7d2f05"] },
-  aqua:    { dark: ["#06291f", "#0ba386", "#cdfff1"], light: ["#ddf6ef", "#17b494", "#034f40"] },
-  magenta: { dark: ["#391226", "#d9508c", "#ffdcea"], light: ["#fde6ef", "#e9699f", "#7d1747"] },
-  yellow:  { dark: ["#2f2205", "#c58a0c", "#fff0c4"], light: ["#fcf1d6", "#dd9d14", "#6a4600"] },
+  blue:    { dark: ["#d5e5f8", "#2b7fdc", "#0f3f86"], light: ["#e4effc", "#4b97ea", "#0c3a78"] },
+  orange:  { dark: ["#f8dfcf", "#e06a24", "#7f3208"], light: ["#fdebdf", "#ef8143", "#7d2f05"] },
+  aqua:    { dark: ["#cdeee5", "#0ba386", "#055646"], light: ["#ddf6ef", "#17b494", "#034f40"] },
+  magenta: { dark: ["#f7d9e5", "#d9508c", "#7f1a4a"], light: ["#fde6ef", "#e9699f", "#7d1747"] },
+  yellow:  { dark: ["#f5e8c6", "#c58a0c", "#6d4a03"], light: ["#fcf1d6", "#dd9d14", "#6a4600"] },
 };
 const GROUP_RAMPS = ["orange", "aqua", "magenta", "yellow"];     // blue stays with "all immigrants"
 
@@ -20,7 +21,7 @@ const LOG_STOPS = [0, 0.01, 0.03, 0.10, 0.30, 1];
 const blend = name => d3.piecewise(d3.interpolateLab, RAMPS[name][DARK() ? "dark" : "light"]);
 const shareColor = p => blend("blue")(Math.min(1, p / SHARE_MAX));
 const logPosition = d3.scaleLinear().domain(LOG_STOPS).range(LOG_STOPS.map((_, i) => i / (LOG_STOPS.length - 1))).clamp(true);
-/* With several groups on one map the darkest shades would all look black, so stripes start further up the ramp. */
+/* The palest shades of different groups look alike side by side, so stripes start further up the ramp. */
 const groupShade = (t, ramp, several) => blend(ramp)(several ? 0.25 + 0.75 * t : t);
 const groupColor = (p, ramp, several) => groupShade(logPosition(p), ramp, several);
 
@@ -39,7 +40,9 @@ const leaderColor = name => {
 };
 
 const NOT_ENOUGH = "url(#hatch)";
-const noneColor = () => (DARK() ? "#191919" : "#f3f3f3");
+/* Nobody counted is the least there can be, so it is a light gray. Under circles the map stays plain. */
+const noneColor = () => (DARK() ? "#c4c4c4" : "#f3f3f3");
+const plainColor = () => (DARK() ? "#191919" : "#f3f3f3");
 
 function gradientKey(color, ticks) {
   const stops = d3.range(0, 1.0001, 0.05).map(t => `${color(t)} ${(t * 100).toFixed(0)}%`).join(",");
@@ -73,7 +76,7 @@ function keyHtml(view, groups) {
       groups.map((g, i) => (several ? `<div class="name">${groupPhrase(g)}</div>` : "") +
         gradientKey(t => groupShade(t, g.ramp, several), i === groups.length - 1 ? ticks : [])).join("") +
       (several ? `<div class="row"><i class="sw" style="background:repeating-linear-gradient(135deg,${groups.map((g, i) => `${solid(g.ramp)} ${i * 4}px ${i * 4 + 4}px`).join(",")})"></i>Stripes: more than one group</div>` : "") +
-      swatch("none", "None counted") + unsure;
+      swatch(noneColor(), "None counted") + unsure;
   }
   return `<b>Foreign-born share of population</b>` +
     gradientKey(t => blend("blue")(t), [[0, "0%"], [1 / 3, "10%"], [2 / 3, "20%"], [1, "30%+"]]) + unsure;

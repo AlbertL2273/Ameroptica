@@ -45,7 +45,7 @@ function look(id) {
     const circles = list.filter(([v]) => Array.isArray(v) && v[0]).map(([v, color]) => ({ color, unsure: !reliable(v), size: Math.sqrt(v[0] / view.biggest) * (list.length > 1 ? 30 : 46) }));
     let x = -d3.sum(circles, c => c.size);                   // several groups: circles stand side by side
     for (const c of circles) { c.shift = x + c.size; x += 2 * c.size; }
-    return { fill: noneColor(), circles, value: d3.sum(list, ([v]) => (Array.isArray(v) ? v[0] : 0)),
+    return { fill: plainColor(), circles, value: d3.sum(list, ([v]) => (Array.isArray(v) ? v[0] : 0)),
              text: groups.length ? groupLines(area, groups) : `${withMoe(area.fb)} immigrants${reliable(area.fb) ? "" : " (uncertain)"}`,
              tip: groups.length ? groupTip(area, groups) : `${withMoe(area.fb)} immigrants${doubt(area.fb)}` };
   }

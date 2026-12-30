@@ -44,7 +44,7 @@ One source is chosen for each number. Sources are never averaged.
 | What you see | What it means |
 |---|---|
 | Hatched, "Not enough data" | CV over 30%, or fewer than 50 people |
-| Flat dark, "None counted" | The survey found nobody. In a small county that is not proof there is nobody |
+| Flat light gray, "None counted" | The survey found nobody. In a small county that is not proof there is nobody |
 | `-1` in `stats.js` and `profiles.js` | Some people were counted, but fewer than 50 |
 | "at least" | A combined area where one part was hidden |
 | "low confidence" | CV over 30%, shown in the panel with its margin |
