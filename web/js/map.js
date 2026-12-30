@@ -37,6 +37,14 @@ const OUTLINE = Object.fromEntries(LAYERS.flatMap(l => DRAWN[l]).map(s => [s.id,
 const CITY = SHAPES.city.map((c, i) => ({ name: c.name, at: projection(c.at), order: i }));
 const CITY_LINES = SHAPES.cityCounties.map(f => path(f)).join("");      // big cities, snapped to whole counties
 
+const METRO_LINES = Object.fromEntries(SHAPES.metro.map(f => [f.id, path(f)]));
+
+/* The zoom that puts one shape in the middle and fills `part` of the map with it. */
+function focusOn(id, part, most) {
+  const [[x0, y0], [x1, y1]] = OUTLINE[id].b, k = Math.min(most, part / Math.max((x1 - x0) / W, (y1 - y0) / H));
+  return d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+}
+
 /* From regions to counties: county lines appear first, then county colors slowly replace the region's.
    The two stretches overlap, and each starts and ends gently, so there is no moment where it "switches". */
 const LINES_IN = [1.1, 2.6], COLORS_IN = [1.4, 4.2];
@@ -67,7 +75,7 @@ class TexasMap {
       this.layers[level] = g.append("g").attr("class", "areas " + level);
       this.layers[level].selectAll("path").data(DRAWN[level]).join("path").attr("d", s => s.d)
         .on("pointermove", (e, s) => events.hover(e, s.id)).on("pointerleave", events.leave)
-        .on("click", (e, s) => events.click(e, s.id));
+        .on("click", (e, s) => events.click(e, s.id)).on("dblclick", (e, s) => events.open(e, s.id));
     }
     const lines = (name, d) => g.append("path").attr("class", name).attr("d", d);
     this.countyLines = lines("lines countyLines", DRAWN.county.map(s => s.d).join(""));
@@ -82,6 +90,7 @@ class TexasMap {
     this.names = g.append("g").attr("class", "names");
     this.names.selectAll("text").data(CITY).join("text").text(c => c.name);
     this.picked = lines("lines picked", null);
+    this.metro = lines("lines metro", null);
     this.lit = lines("lines lit", null);
     this.box = this.svg.append("rect").attr("class", "box").style("display", "none");
     this.key = d3.select(host).append("div").attr("class", "key");

@@ -27,16 +27,18 @@ function currentView() {
   return { kind: state.groups.length ? "group" : state.map };
 }
 
-/* THE rule book: how one area looks, and what its tooltip and table row say.
+/* THE rule book: how one area looks, and what its table row (`text`) and hover box (`tip`) say.
+   The hover box is a short sentence. The table and the side panel also give each percentage its margin.
    `fill` is a color, `stripes` a list of colors, `circles` a list of circles, `word` a label. */
 function look(id) {
   const area = AREAS[id], view = currentView(), groups = state.groups;
   if (view.kind === "change") return lookChange(area, view, groups);
   if (view.kind === "leader") {
     const best = leader(area);
-    if (!best) return { fill: NOT_ENOUGH, value: null, text: "Not enough data to name one" };
+    if (!best) return { fill: NOT_ENOUGH, value: null, text: "Not enough data to name one", tip: "Not enough data to name one" };
     return { fill: leaderColor(best.name), word: best.name.replace(" (mainland)", ""), value: best.v[0],
-             text: `${best.name}: ${withMoe(best.v)}${best.tied ? `. Too close to call against ${best.tied}` : ""}` };
+             text: `${best.name}: ${withMoe(best.v)}${best.tied ? `. Too close to call against ${best.tied}` : ""}`,
+             tip: `${best.name}: ${withMoe(best.v)} people${best.tied ? `<br>Too close to call against ${best.tied}` : ""}` };
   }
   if (view.kind === "circles") {
     const list = groups.length ? groups.map(g => [groupCount(area, g), solid(g.ramp)]) : [[area.fb, solid("blue")]];
@@ -44,37 +46,62 @@ function look(id) {
     let x = -d3.sum(circles, c => c.size);                   // several groups: circles stand side by side
     for (const c of circles) { c.shift = x + c.size; x += 2 * c.size; }
     return { fill: noneColor(), circles, value: d3.sum(list, ([v]) => (Array.isArray(v) ? v[0] : 0)),
-             text: groups.length ? groupLines(area, groups) : `${withMoe(area.fb)} immigrants${reliable(area.fb) ? "" : " (uncertain)"}` };
+             text: groups.length ? groupLines(area, groups) : `${withMoe(area.fb)} immigrants${reliable(area.fb) ? "" : " (uncertain)"}`,
+             tip: groups.length ? groupTip(area, groups) : `${withMoe(area.fb)} immigrants${doubt(area.fb)}` };
   }
   if (view.kind === "group") {
     const counts = groups.map(g => ({ g, v: groupCount(area, g) })), sure = counts.filter(({ v }) => reliable(v));
     const colors = sure.map(({ g, v }) => groupColor(share(v, wholeFor(area, g))[0], g.ramp, groups.length > 1));
-    const text = groupLines(area, groups), value = d3.sum(sure, ({ g, v }) => share(v, wholeFor(area, g))[0]);
-    if (colors.length > 1) return { stripes: colors, value, text };
-    if (colors.length) return { fill: colors[0], value, text };
-    return counts.every(({ v }) => v === undefined) ? { fill: noneColor(), value: 0, text } : { fill: NOT_ENOUGH, value: null, text };
+    const text = groupLines(area, groups), tip = groupTip(area, groups), value = d3.sum(sure, ({ g, v }) => share(v, wholeFor(area, g))[0]);
+    if (colors.length > 1) return { stripes: colors, value, text, tip };
+    if (colors.length) return { fill: colors[0], value, text, tip };
+    return counts.every(({ v }) => v === undefined) ? { fill: noneColor(), value: 0, text, tip } : { fill: NOT_ENOUGH, value: null, text, tip };
   }
   const s = share(area.fb, area.pop), text = `${shareWithMoe(s)} foreign-born (${withMoe(area.fb)} people)`;
-  if (!reliable(area.fb)) return { fill: area.fb[0] ? NOT_ENOUGH : noneColor(), value: null, text: text + ", not enough data" };
-  return { fill: shareColor(s[0]), value: s[0], text };
+  const tip = s ? `${short(s[0])} foreign-born (${withMoe(area.fb)})${doubt(area.fb)}` : "Nobody counted";
+  if (!reliable(area.fb)) return { fill: area.fb[0] ? NOT_ENOUGH : noneColor(), value: null, text: text + ", not enough data", tip };
+  return { fill: shareColor(s[0]), value: s[0], text, tip };
 }
 
+/* ---- Words for the hover box ---- */
+const short = p => pct(p, p < 0.01 ? 2 : p < 0.1 ? 1 : 0);             // 0.63%, 6.1%, 27%
+const doubt = v => (reliable(v) ? "" : "<br>Too uncertain to trust");
+const groupTip = (area, groups) => groups.map(g => {
+  const v = groupCount(area, g), who = g.kind === "country" ? `born in ${g.name}` : `of ${g.name} ancestry`;
+  const s = Array.isArray(v) && share(v, wholeFor(area, g));
+  if (groups.length > 1) return `<i style="background:${solid(g.ramp)}"></i>${g.name}: ` +
+    (s ? `${short(s[0])} (${withMoe(v)})${reliable(v) ? "" : ", too uncertain"}` : v === HIDDEN ? "fewer than 50, not shown" : "nobody counted");
+  return s ? `${withMoe(v)} people ${who}, ${short(s[0])} of ${g.kind === "country" ? "immigrants" : "residents"} here${doubt(v)}`
+    : v === HIDDEN ? `Fewer than 50 people ${who}, not shown` : `No one ${who} was counted, but the survey is a sample`;
+}).join("<br>");
+
+/* "Houston-Pasadena-The Woodlands metro area". A region of several counties can be only partly in one. */
+function whereText(area) {
+  if (area.level === "state") return "";
+  if (!area.metro) return "Not in a metro area";
+  const own = (area.counties || []).map(c => AREAS[c].metro), names = [...new Set(own.filter(Boolean))];
+  if (names.length < 2 && own.every(Boolean)) return `${metroName(names[0] || area.metro)} metro area`;
+  return `Partly in the ${names.map(metroName).join(" and ")} metro area${names.length > 1 ? "s" : ""}`;
+}
+const metroName = m => m.replace(/, [A-Z-]+$/, "");
+
 function lookChange(area, view, groups) {
-  const nothing = { fill: NOT_ENOUGH, value: null, text: "Not enough data to compare" };
+  const nothing = { fill: NOT_ENOUGH, value: null, text: "Not enough data to compare", tip: "Too uncertain to compare" };
   /* Nobody is born in two countries, so several searched countries can be added together. */
   const total = key => {
     if (!groups.length) return area[key === "country" ? "fb" : "fb_before"];
     const counts = groups.map(g => (area[key] || {})[g.i]);
     return counts.includes(HIDDEN) || !counts.some(Array.isArray) ? null : sumPairs(counts.filter(Array.isArray));
   };
-  if (groups.some(g => STATS.newCountries.includes(g.i))) return { ...nothing, text: `Not listed separately in ${STATS.before}` };
+  if (groups.some(g => STATS.newCountries.includes(g.i))) return { ...nothing, text: `Not listed separately in ${STATS.before}`, tip: `Not listed separately in ${STATS.before}` };
   const now = total("country"), before = total("country_before"), c = now && before && change(now, before);
   if (!c) return nothing;
   return { fill: changeColor(c.clear ? c.percent : 0, view.limit), value: c.clear ? c.percent : 0,
-           text: c.clear ? `${c.diff > 0 ? "Up" : "Down"} ${pct(c.percent)} ± ${pct(c.percentMoe)}` : `No clear change (${num(c.diff)} ± ${num(c.moe)} people)` };
+           text: c.clear ? `${c.diff > 0 ? "Up" : "Down"} ${pct(c.percent)} ± ${pct(c.percentMoe)}` : `No clear change (${num(c.diff)} ± ${num(c.moe)} people)`,
+           tip: c.clear ? `${c.diff > 0 ? "Up" : "Down"} ${short(Math.abs(c.percent))} since ${STATS.before}<br>${num(before[0])} then, ${num(now[0])} now` : `No clear change since ${STATS.before}` };
 }
 
-/* One line per searched group, for the tooltip and the table. */
+/* One line per searched group, for the table. */
 const groupLines = (area, groups) => groups.map(g => {
   const v = groupCount(area, g), name = groups.length > 1 ? `<i style="background:${solid(g.ramp)}"></i>${g.name}: ` : "";
   return name + (v === undefined ? "nobody counted" : v === HIDDEN ? hiddenText
@@ -111,19 +138,52 @@ const flyBy = k => map.svg.transition().duration(calm ? 0 : 450).call(zoom.scale
 /* ---------- drawing ---------- */
 let boxing = false;            // true while a selection box is being dragged
 const events = {
+  /* The hover box: name, metro area, then one sentence. Its metro area gets a dashed outline. */
   hover(e, id) {
-    if (boxing) return;
-    const tip = $("tip"), area = AREAS[id], box = $("stage").getBoundingClientRect();
-    tip.innerHTML = `<b>${area.name}</b>${area.metro ? `<span>${area.metro}</span>` : ""}${state.groups.length ? `<span>${state.groups.length > 1 ? "Searched groups" : groupPhrase(state.groups[0])}</span>` : ""}<p>${look(id).text}</p>`;
-    tip.hidden = false;
-    const x = e.clientX - box.left, y = e.clientY - box.top;
-    tip.style.left = Math.max(4, x + 16 + tip.offsetWidth > box.width ? x - tip.offsetWidth - 12 : x + 16) + "px";
-    tip.style.top = Math.max(4, Math.min(y + 16, box.height - tip.offsetHeight - 6)) + "px";
-    map.lit.attr("d", OUTLINE[id].d);
+    if (boxing || e.buttons || e.pointerType === "touch") return;
+    const tip = showTip(id), box = $("stage").getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    tip.style.left = Math.max(4, x + 16 + tip.offsetWidth > box.width ? x - tip.offsetWidth - 14 : x + 16) + "px";
+    tip.style.top = Math.max(4, y + 18 + tip.offsetHeight > box.height ? y - tip.offsetHeight - 12 : y + 18) + "px";
   },
-  leave() { $("tip").hidden = true; map.lit.attr("d", null); },
-  click(e, id) { if (e.shiftKey || state.lasso) toggle([id]); else choose(state.selected.length === 1 && state.selected[0] === id ? [] : [id]); },
+  leave(e) {
+    if (e?.pointerType === "touch") return;                  // on a phone the box stays until the next tap
+    $("tip").hidden = true; map.lit.attr("d", null); map.metro.attr("d", null);
+  },
+  click(e, id) {
+    if (e.shiftKey || state.lasso) return toggle([id]);
+    if (e.detail > 1) return;                                // the second half of a double-click
+    const off = state.selected.length === 1 && state.selected[0] === id;
+    choose(off ? [] : [id]);
+    if (off) events.leave();
+    else if (e.pointerType === "touch") {                    // no hover on a phone, so a tap shows the box in a corner
+      const tip = showTip(id), top = $("map").offsetTop, h = map.svg.node().clientHeight, low = e.clientY - map.svg.node().getBoundingClientRect().top > h / 2;
+      tip.style.left = "12px"; tip.style.top = (low ? top + 8 : top + h - tip.offsetHeight - 8) + "px";
+    }
+  },
+  /* Double-click: open a state from the US view, or move closer to a region or county. */
+  open(e, id) {
+    if (e.shiftKey || state.lasso) return;
+    events.leave();
+    const level = AREAS[id].level;
+    if (level === "state" && id === TEXAS) {
+      if (state.view === "nation") { state.view = "texas"; choose([]); }
+      return fly(d3.zoomIdentity);
+    }
+    choose([id]);
+    /* A region of several counties opens as far as it fits, so its counties fade in.
+       A single county stops earlier, to keep its neighbors in sight. */
+    const several = level === "region" && AREAS[id].counties.length > 1;
+    fly(level === "state" ? focusOn(id, 0.75, 24) : several ? focusOn(id, 0.95, Math.max(COLORS_IN[1], focusOn(id, 0.7, 9).k)) : focusOn(id, 0.4, 9));
+  },
 };
+function showTip(id) {
+  const tip = $("tip"), area = AREAS[id], where = whereText(area);
+  tip.innerHTML = `<b>${area.name}</b>${where ? where + "<br>" : ""}${look(id).tip}`;
+  tip.hidden = false;
+  map.lit.attr("d", OUTLINE[id].d);
+  map.metro.attr("d", METRO_LINES[area.metro] || null);
+  return tip;
+}
 
 function choose(ids) { state.selected = ids; state.showAll = false; draw(); $("panel").scrollTop = 0; }
 /* Add to the selection. Regions contain counties, so mixing levels would count people twice. */
@@ -303,3 +363,4 @@ map.svg.call(zoom).on("dblclick.zoom", null);
 addLasso(map);
 addEventListener("resize", () => map.place(zoomNow, state));
 draw();
+setTimeout(() => $("map").classList.add("ready"), 100);      // fades start after the first drawing, so nothing flashes on load

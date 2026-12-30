@@ -128,10 +128,12 @@ def export_shapes(db):
     cities = gpd.read_file(RAW / "cities.zip")
     cities = cities[cities.NAME.isin(CITIES) & (cities.LSAD == "25")].copy()      # 25 = city
     assert len(cities) == len(CITIES), sorted(set(CITIES) - set(cities.NAME))
-    outlines = {}                  # Dallas and Irving share a county, so it is drawn once
-    for name in cities.NAME:
-        inside = county_outline(cities[cities.NAME == name], counties)
-        outlines.setdefault(tuple(sorted(inside.GEOID)), []).append(name)
+    metro_of = dict(db.execute("SELECT area_id, metro FROM areas WHERE level = 'county' AND metro IS NOT NULL"))
+    counties["metro"] = counties.GEOID.map(metro_of)
+    big = set().union(*(county_outline(cities[cities.NAME == name], counties).GEOID for name in cities.NAME))
+    # City counties of one metro area become one shape, so Dallas, Tarrant and Collin have no lines between them.
+    outlines = counties[counties.GEOID.isin(big)].dissolve("metro")
+    metros = counties.dropna(subset="metro").dissolve("metro")
     middle = cities.to_crs(3083).centroid.to_crs(4326)
     cities["at"] = [[round(p.x, 3), round(p.y, 3)] for p in middle]
     cities["order"] = cities.NAME.map(CITIES.index)
@@ -141,8 +143,8 @@ def export_shapes(db):
         "region": features(regions, regions.index),
         "county": features(counties, counties.GEOID),
         "city": [{"name": n, "at": at} for n, at in zip(cities.NAME, cities["at"])],
-        "cityCounties": [f for ids, names in outlines.items()
-                         for f in features(counties[counties.GEOID.isin(ids)].dissolve(), [" and ".join(names)])],
+        "cityCounties": features(outlines, outlines.index),
+        "metro": features(metros, metros.index),
     })
 
 

@@ -127,15 +127,16 @@ const advancedButton = state => `<section><button class="wide" data-do="advanced
 const source = `<p class="foot end">American Community Survey, ${STATS.now} average. Refugees are counted as immigrants. The survey does not record who is undocumented and may miss recent arrivals.</p>`;
 
 function panelHtml(area, state) {
-  if (!area) return `<h2>United States</h2><p>Click a state to see its numbers. Texas is the only one you can open so far.</p>`;
+  if (!area) return `<h2>United States</h2><p>Click a state to see its numbers, or double-click to go to it. Texas is the only one with regions and counties so far.</p>`;
   const groups = state.groups, tops = ranked(area, "country"), kind = area.level;
   const title = `<h2>${area.name}</h2><p class="sub">${[
     area.members ? area.members.join(", ") : kind === "region" && area.counties.length > 1 ? area.counties.map(c => AREAS[c].name.replace(" County", "")).join(", ") + " counties" : "",
     area.metro ? "Metro area: " + area.metro : "", kind === "county" && area.region && !area.members && AREAS[area.region].name !== area.name ? "Part of the " + AREAS[area.region].name : ""]
     .filter(Boolean).join("<br>")}</p>`;
+  const closed = kind === "state" && !area.ids.includes(TEXAS) ? `<p class="note">Only Texas has regions and counties so far, so this shows state totals.</p>` : "";
   const clear = state.selected.length ? `<button class="clear" data-do="clear">Clear</button>` : "";
   /* A search is on: show the searched groups and nothing about anybody else. */
-  if (groups.length) return clear + title + groups.map(g => `<div class="about ${g.ramp}">${groupSection(area, g)}${profileSections(area, g, state)}</div>`).join("") + advancedButton(state) + source;
+  if (groups.length) return clear + title + closed + groups.map(g => `<div class="about ${g.ramp}">${groupSection(area, g)}${profileSections(area, g, state)}</div>`).join("") + advancedButton(state) + source;
 
   const pairs = (list, whole) => list.map((n, i) => ({ name: n, v: area[whole][i] }));
   const work = pairs(STATS.lists.industry, "industry").sort((a, b) => b.v[0] - a.v[0]);
@@ -144,7 +145,7 @@ function panelHtml(area, state) {
   const over5 = sumPairs(Object.values(area.language).filter(Array.isArray));
   const all = state.showAll ? tops : tops.slice(0, 5);
 
-  let html = clear + title + `<section><div class="big"><div><b>${shareWithMoe(share(area.fb, area.pop))}</b><span>foreign-born</span></div>
+  let html = clear + title + closed + `<section><div class="big"><div><b>${shareWithMoe(share(area.fb, area.pop))}</b><span>foreign-born</span></div>
       <div><b>${num(area.fb[0])}</b><span>± ${num(area.fb[1])} immigrants</span></div>
       <div><b>${num(area.pop[0])}</b><span>${area.pop[1] ? "± " + num(area.pop[1]) : ""} residents</span></div></div>
       ${reliable(area.fb) ? "" : `<p>${LOW}: this survey reached too few immigrants here.</p>`}

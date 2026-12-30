@@ -45,10 +45,11 @@ main { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,380px); mi
 .areas path { stroke:var(--edge); stroke-width:.6px; vector-effect:non-scaling-stroke; cursor:pointer; }
 .region path { stroke-width:.9px; }
 .areas .scenery { fill:var(--raised) !important; stroke:var(--line); pointer-events:none; }
-.areas, .dots, .words, .countyLines, .regionLines { transition:opacity .35s ease-out; }
+.ready :is(.areas, .dots, .words, .countyLines, .regionLines) { transition:opacity .35s ease-out; }
 .lines { fill:none; vector-effect:non-scaling-stroke; pointer-events:none; }
 .countyLines { stroke:var(--edge); stroke-width:.7px; } .regionLines { stroke:var(--soft); stroke-width:1.4px; }
 .cityBack { stroke:var(--bg); stroke-width:5px; } .cityLine { stroke:var(--city); stroke-width:2.4px; }
+.metro { stroke:var(--ink); stroke-width:1.4px; stroke-dasharray:4 3; }
 .lit { stroke:var(--ink); stroke-width:1.6px; } .picked { stroke:var(--ink); stroke-width:3px; }
 .hatchBack { fill:var(--hatchBack); } .hatchLine { fill:var(--hatch); }
 .names text, .words text { pointer-events:none; text-anchor:middle; fill:var(--ink); paint-order:stroke; stroke:var(--bg); stroke-width:3px; stroke-linejoin:round; vector-effect:non-scaling-stroke; font-weight:600; }
@@ -67,8 +68,8 @@ main { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,380px); mi
 .sw.hatched { background:repeating-linear-gradient(45deg,var(--hatch) 0 1.6px,var(--hatchBack) 1.6px 5px); }
 .sw.none { background:var(--hatchBack); border:1px solid var(--line); }
 .sw.ring { width:14px; height:14px; border-radius:50%; border:1px dashed var(--soft); }
-#tip { position:absolute; z-index:10; pointer-events:none; max-width:280px; background:var(--ink); color:var(--bg); border-radius:8px; padding:8px 12px; font-size:14px; line-height:1.35; }
-#tip b, #tip span { display:block; } #tip i, td i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; } #tip span { opacity:.75; font-size:13px; }
+#tip { position:absolute; z-index:10; pointer-events:none; max-width:290px; background:var(--ink); color:var(--bg); border-radius:6px; padding:9px 12px; font-size:15px; line-height:1.35; }
+#tip b { display:block; font-size:16px; } #tip i, td i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
 
 aside { border-left:1px solid var(--line); overflow:auto; padding:18px 20px 28px; }
 aside h2, dialog h2 { font-size:22px; line-height:1.2; }

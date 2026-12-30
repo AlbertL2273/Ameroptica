@@ -69,7 +69,7 @@ Checking one source against another: PUMS gives 5,285,758 foreign-born Texans an
 
 A web page can't open the database, so this writes three files: `stats.js` (numbers), `profiles.js` (step 3) and `shapes.js` (outlines). Counts under 50 for a country, ancestry or language, and for any answer in a profile, are removed here, so they never reach the website.
 
-**City boundaries are whole counties.** A county belongs to a city if at least a quarter of the city's land is in it, so the outline always follows the map's borders. Dallas and Irving share one outline because both sit in Dallas County.
+**City boundaries are whole counties.** A county belongs to a city if at least a quarter of the city's land is in it, so the outline always follows the map's borders. City counties in the same metro area are joined into one shape, so Dallas, Tarrant and Collin have one outline with no lines between them. Midland and Odessa are different metro areas, so each keeps its own.
 
 The script also stops with an error if any county shape has no matching numbers. That is the most common silent failure in map projects.
 
@@ -85,9 +85,11 @@ The script also stops with an error if any county shape has no matching numbers.
 
 Everything runs from one object called `state`. Each click changes it, then `draw()` redraws. If something looks wrong, check `state` first: open the browser console and type `state`.
 
-The function `look()` in `main.js` decides how one area appears. The map, the tooltip and the table all use it, so they can't disagree.
+The function `look()` in `main.js` decides how one area appears. The map, the hover box and the table all use it, so they can't disagree. The hover box gets a short sentence (`tip`); the table gets the version with every margin (`text`).
 
 **Why counties used to pop in, and don't now.** The fade happened over a short stretch of zoom, and lines and colors changed together. Now the county lines come in first (1.1x to 2.6x zoom) and the colors change slowly behind them (1.4x to 4.2x). Clicks switch from regions to counties at 2.8x.
+
+**Double-click to go closer.** `focusOn()` in `map.js` takes the box around a shape and works out the zoom that puts it in the middle. A region of several counties opens as far as it fits on screen, so its counties fade in. The two widest regions, in West Texas, stop before the fade is finished.
 
 **Several groups on one map.** Where two or more groups have a reliable number, the area is striped, one color each. The shade of a stripe is that group's share; the width means nothing. A plain color means only one group is reliable there. The others may still live there in numbers too small or uncertain to draw, and the tooltip says so.
 

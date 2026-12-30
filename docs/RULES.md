@@ -2,6 +2,14 @@
 
 Where the tabs disagreed, the **Specifics** tab won because it was edited last.
 
+## Changes you asked for later on December 29, 2026
+
+| Older version | Rule now | Good to know |
+|---|---|---|
+| Each city's counties had their own outline | City counties in the same metro area share one outline | Dallas, Tarrant and Collin are now one shape. Midland and Odessa are different metro areas, so they stay separate |
+| Hover box with small gray lines | The first mockup's hover box: name, metro area, one sentence, and a dashed line around the metro area | A percentage's own margin moved to the side panel and the table. The count keeps its margin in the box |
+| Double-click did nothing | In Nation view it opens a state. In Texas it zooms to a region or county | Only Texas has regions and counties. Other states zoom in and show state totals |
+
 ## Changes you asked for on December 29, 2026
 
 These replace the older rules in the Google Docs.
@@ -20,7 +28,7 @@ These replace the older rules in the Google Docs.
 
 | Conflict | What I did | Easy to change? |
 |---|---|---|
-| "Don't consider metro line info" vs. "hovering shows the metro area" | Metro is a name in the tooltip and panel only. No metro statistics or borders. | Yes |
+| "Don't consider metro line info" vs. "hovering shows the metro area" | Metro is a name in the hover box and panel, plus a dashed outline while hovering, as in the first mockup. No metro statistics. | Yes |
 | Several groups in different colors with separate keys vs. "overlapping colors turn muddy, use side-by-side maps" | One map with stripes where more than one group lives, as you asked in round 2. Stripes keep colors apart, so they never blend. Up to 4 groups. | Harder |
 | Dragging moves the map vs. dragging selects areas | Drag moves. Shift+drag, or the Select area button, selects. | Yes |
 | "Search is countries only" vs. the Ancestry/Country setting | The search bar follows the setting. It never searches counties; the Table button lists places. | Yes |
@@ -49,7 +57,7 @@ These replace the older rules in the Google Docs.
 | Shift+drag to combine areas | Done, plus Shift+click. An area counts if its middle is in the box |
 | Click a region or county for its stats | Done, one click |
 | Open state / Nation view button | Done. **Only Texas opens**; other states show state totals |
-| Hover: name, metro, current value with margin | Done. On a phone, tapping opens the panel |
+| Hover: name, metro, current value with margin | Done. On a phone, tapping shows the same box and fills the panel |
 | Search says "not reported separately" | Done, for example Rwanda |
 
 ## Side panel
@@ -83,5 +91,5 @@ Regions/Counties/Whole state, Dark/Light, City boundaries, Ancestry/Country and 
 
 - **Prediction model:** Phase 2 in your doc.
 - **County data for other states:** the doc says Texas first.
-- **Double-click to select:** replaced by one click, as Key Info suggests.
+- **Double-click to select:** one click selects, as Key Info suggests. Double-click zooms in.
 - **Tools on the "Claude" tab** (design skills, Figma, Ponytail, Graphify): not installed. Playwright was used for browser testing.
